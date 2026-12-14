@@ -2,195 +2,201 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07060d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Turn your WakaTime export into a year-in-review slideshow. Everything runs locally in your browser.">
   <title>WakaTime Wrapped</title>
-    <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
 </head>
 <body>
-  <div class="header-fixed">
-    <div class="logo">📊</div>
-    <h1>WakaTime Wrapped</h1>
-  </div>
+  <header class="topbar">
+    <span class="brand"><span aria-hidden="true">📊</span> WakaTime <b>Wrapped</b></span>
+    <button type="button" id="restart-btn" class="ghost-btn" hidden>↺ Start over</button>
+  </header>
 
-  <div class="container">
-    <!-- TOKEN INPUT SCREEN -->
-    <div id="token-screen" class="form-container">
-      <div class="form-inner">
-        <div class="form-title-section">
-          <h1 class="form-title">WakaTime Wrapped</h1>
+  <!-- ============ UPLOAD SCREEN ============ -->
+  <main id="upload-screen" class="upload-screen">
+    <div class="upload-card">
+      <h1 class="hero-title">Your year in code</h1>
+      <p class="hero-sub">Drop in your WakaTime export and get a Wrapped-style recap. Nothing leaves your browser.</p>
+
+      <label id="dropzone" class="dropzone" for="json-upload">
+        <input type="file" id="json-upload" accept=".json,application/json" hidden>
+        <span class="dropzone-icon" aria-hidden="true">📥</span>
+        <span class="dropzone-title" id="dropzone-title">Drop your JSON here, or <u>browse</u></span>
+        <span class="dropzone-hint">
+          WakaTime → <a href="https://wakatime.com/settings/account" target="_blank" rel="noopener noreferrer">Settings → Account</a>
+          → Export my code stats → <em>Daily totals</em>
+        </span>
+      </label>
+
+      <button type="button" id="demo-btn" class="link-btn">No WakaTime account? Try it with demo data</button>
+
+      <fieldset id="year-group" class="year-group" hidden>
+        <legend>Pick a year</legend>
+        <div id="year-selector" class="year-grid" role="radiogroup"></div>
+      </fieldset>
+
+      <p id="error-message" class="error-message" role="alert"></p>
+
+      <button type="button" id="generate-btn" class="primary-btn" disabled>✨ Generate Wrapped</button>
+    </div>
+  </main>
+
+  <!-- ============ WRAPPED SCREEN ============ -->
+  <main id="wrapped-screen" class="wrapped-screen" hidden>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="slides" id="slides" aria-live="polite">
+      <!-- 0 · Intro -->
+      <section class="slide slide-intro" aria-label="Intro">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:0s" id="intro-user"></p>
+          <h2 class="mega anim" style="--d:.1s">Your</h2>
+          <h2 class="mega mega-year anim" style="--d:.25s" data-year></h2>
+          <h2 class="mega anim" style="--d:.4s">Wrapped</h2>
+          <p class="lead anim" style="--d:.7s">Let's see what you built.</p>
+          <p class="hint anim" style="--d:1.2s">Use ← → or swipe</p>
         </div>
-        <p>Your coding journey, visualized</p>
+      </section>
 
-        <form id="token-form">
-          <!-- STEP 1: FILE UPLOAD -->
-          <div class="form-group">
-            <label for="json-upload">📥 Select Your Data File</label>
-            <p class="file-description">Export your WakaTime stats as JSON from your <a href="https://wakatime.com/settings/account" target="_blank" rel="noopener noreferrer">WakaTime Settings</a>(Export my code stats → Daily totals)</p>
-            <input
-              type="file"
-              id="json-upload"
-              accept=".json"
-              style="display: none;"
-            />
-            <button type="button" id="file-browse-btn" class="button button-secondary" style="width: 100%;">
-              Choose File
-            </button>
-            <span id="file-name" class="file-name"></span>
+      <!-- 1 · First day -->
+      <section class="slide" aria-label="First day">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:.1s" id="stat-first-label">It all started on</p>
+          <p class="big-text anim" style="--d:.3s" id="stat-first-day"></p>
+          <p class="accent anim" style="--d:.6s" id="stat-days-since"></p>
+        </div>
+      </section>
+
+      <!-- 2 · Total hours + heatmap -->
+      <section class="slide slide-wide" aria-label="Total hours">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:.1s">Total time coding</p>
+          <p class="stat anim" style="--d:.25s"><span id="stat-hours" data-count>0</span><small>h</small></p>
+          <p class="muted anim" style="--d:.45s" id="stat-hours-sub"></p>
+          <div class="heatmap anim" style="--d:.65s" id="heatmap"></div>
+        </div>
+      </section>
+
+      <!-- 3 · Languages -->
+      <section class="slide" aria-label="Languages">
+        <div class="slide-content">
+          <h3 class="section-title anim" style="--d:.1s">Your languages</h3>
+          <ol class="bar-list" id="language-list"></ol>
+        </div>
+      </section>
+
+      <!-- 4 · Projects -->
+      <section class="slide" aria-label="Projects">
+        <div class="slide-content slide-content-wide">
+          <h3 class="section-title anim" style="--d:.1s">Your main focus</h3>
+          <p class="muted anim" style="--d:.2s" id="project-count"></p>
+          <div class="carousel anim" style="--d:.3s" id="carousel">
+            <div class="carousel-track" id="carousel-track"></div>
+            <button type="button" class="carousel-arrow prev" id="carousel-prev" aria-label="Previous project">‹</button>
+            <button type="button" class="carousel-arrow next" id="carousel-next" aria-label="Next project">›</button>
           </div>
+          <div class="dots" id="carousel-dots"></div>
+        </div>
+      </section>
 
-          <!-- STEP 2: YEAR SELECTION (hidden until file loaded) -->
-          <div class="form-group" id="year-selector-group" style="display: none;">
-            <label>📅 Select Year</label>
-            <div id="year-selector" class="year-grid"></div>
+      <!-- 5 · Best day -->
+      <section class="slide" aria-label="Best day">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:.1s">Your biggest day</p>
+          <p class="stat anim" style="--d:.25s"><span id="stat-best-day" data-count data-decimals="1">0</span><small>h</small></p>
+          <p class="muted anim" style="--d:.45s" id="stat-best-day-date"></p>
+          <p class="accent anim" style="--d:.65s" id="stat-best-day-lang"></p>
+        </div>
+      </section>
+
+      <!-- 6 · Editors -->
+      <section class="slide" aria-label="Editors" data-optional="editors">
+        <div class="slide-content">
+          <h3 class="section-title anim" style="--d:.1s">Your editor of choice</h3>
+          <ol class="bar-list" id="editor-list"></ol>
+        </div>
+      </section>
+
+      <!-- 7 · OS -->
+      <section class="slide" aria-label="Operating systems" data-optional="os">
+        <div class="slide-content">
+          <h3 class="section-title anim" style="--d:.1s">Your dev OS</h3>
+          <ol class="bar-list" id="os-list"></ol>
+        </div>
+      </section>
+
+      <!-- 8 · Streak -->
+      <section class="slide" aria-label="Longest streak">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:.1s">Longest streak</p>
+          <p class="stat anim" style="--d:.25s"><span id="stat-streak" data-count>0</span><small>days</small></p>
+          <p class="muted anim" style="--d:.45s" id="stat-streak-range"></p>
+          <p class="accent anim" style="--d:.65s" id="stat-streak-subtitle"></p>
+        </div>
+      </section>
+
+      <!-- 9 · Rhythm -->
+      <section class="slide" aria-label="Weekly rhythm">
+        <div class="slide-content">
+          <h3 class="section-title anim" style="--d:.1s">Your rhythm</h3>
+          <div class="card anim" style="--d:.25s">
+            <p class="eyebrow">Peak month</p>
+            <p class="card-title" id="busiest-month"></p>
+            <p class="muted" id="busiest-month-hours"></p>
+            <div class="months" id="month-chart" aria-hidden="true"></div>
           </div>
+          <div class="card anim" style="--d:.45s">
+            <span class="badge" id="weekend-label"></span>
+            <div class="weekdays" id="weekday-chart"></div>
+            <p class="muted" id="weekend-subtitle"></p>
+          </div>
+        </div>
+      </section>
 
-          <div id="error-message" class="error-message"></div>
+      <!-- 10 · Polyglot -->
+      <section class="slide" aria-label="Polyglot score">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:.1s">Polyglot score</p>
+          <p class="stat anim" style="--d:.25s"><span id="stat-polyglot" data-count>0</span><small id="stat-polyglot-label">languages</small></p>
+          <p class="accent anim" style="--d:.5s" id="stat-polyglot-subtitle"></p>
+          <div class="chips anim" style="--d:.7s" id="language-chips"></div>
+        </div>
+      </section>
 
-          <button type="submit" class="button button-primary" id="generate-btn" style="width: 100%; font-size: 1.1rem;" disabled>
-            ✨ Generate Wrapped
-          </button>
-        </form>
-      </div>
+      <!-- 11 · AI -->
+      <section class="slide" aria-label="Coding with AI" data-optional="ai">
+        <div class="slide-content">
+          <p class="eyebrow anim" style="--d:.1s">Coding with AI</p>
+          <p class="stat anim" style="--d:.25s"><span id="stat-ai-share" data-count>0</span><small>%</small></p>
+          <p class="muted anim" style="--d:.4s">of the lines you added were written by AI</p>
+          <p class="accent anim" style="--d:.55s" id="stat-ai-sub"></p>
+          <div class="ai-split anim" style="--d:.7s" id="ai-split"></div>
+          <div class="ai-tiles anim" style="--d:.85s" id="ai-tiles"></div>
+        </div>
+      </section>
+
+      <!-- 12 · Summary card -->
+      <section class="slide" aria-label="Summary">
+        <div class="slide-content">
+          <div id="final-card" class="final-card anim" style="--d:.1s"></div>
+          <div class="actions anim" style="--d:.4s">
+            <button type="button" id="download-btn" class="primary-btn small">⬇ Download PNG</button>
+            <button type="button" id="share-btn" class="ghost-btn" hidden>↗ Share</button>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <!-- WRAPPED DISPLAY SCREEN -->
-    <div id="wrapped-screen" class="hidden">
-
-      <div class="loading-overlay hidden" id="loading-overlay">
-        <div class="loading-dots">
-          <div></div>
-          <div></div>
-          <div></div>
-        </div>
-        <p>Generating Your Wrapped...</p>
-      </div>
-
-      <!-- SLIDES CONTAINER -->
-      <div class="slides-container" id="slides-container">
-        <!-- Slide 0: Intro -->
-        <div class="slide slide-intro" id="slide-0">
-          <div class="slide-content">
-            <h1 class="slide-title" style="font-size: 3.5rem; margin-top: 120px;">Your</h1>
-            <h1 class="slide-title" style="font-size: 3.5rem; animation-delay: 0.2s;">2024</h1>
-            <h1 class="slide-title" style="font-size: 3.5rem; animation-delay: 0.4s;">Wrapped</h1>
-            <p class="slide-subtitle" style="animation-delay: 0.6s;">Let's see what you created</p>
-          </div>
-        </div>
-
-        <!-- Slide 1: First Day Coded -->
-        <div class="slide slide-stat" id="slide-1">
-          <div class="slide-content">
-            <p class="stat-label">It All Started</p>
-            <h2 class="stat-value stat-date" id="stat-first-day"></h2>
-            <p class="stat-unit">your first day of coding</p>
-            <p class="stat-subtitle" id="stat-days-since">The beginning of your journey</p>
-          </div>
-        </div>
-
-        <!-- Slide 2: Total Hours -->
-        <div class="slide slide-stat slide-heatmap" id="slide-2">
-          <div class="slide-content">
-            <p class="stat-label">Total Hours Coded</p>
-            <h2 class="stat-value" id="stat-hours">0</h2>
-            <p class="stat-unit" id="stat-hours-unit">hours of focused time</p>
-            <p class="stat-subtitle" id="stat-days-coded">Across 365 days</p>
-            <div class="heatmap-container" id="heatmap-container"></div>
-          </div>
-        </div>
-
-        <!-- Slide 3: Top Languages -->
-        <div class="slide slide-languages" id="slide-3">
-          <div class="slide-content">
-            <h3 class="slide-section-title">Your Languages</h3>
-            <div class="language-list" id="language-list"></div>
-          </div>
-        </div>
-
-        <!-- Slide 4: Top Project Carousel -->
-        <div class="slide slide-project" id="slide-4">
-          <div class="slide-content">
-            <h3 class="slide-section-title">Your Main Focus</h3>
-            <div class="carousel-container" id="carousel-container">
-              <div class="carousel-card-track" id="carousel-card-track"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 5: Best Day -->
-        <div class="slide slide-stat" id="slide-5">
-          <div class="slide-content">
-            <p class="stat-label">Best Day</p>
-            <h2 class="stat-value" id="stat-best-day">0</h2>
-            <p class="stat-unit">hours in one day</p>
-            <p class="stat-subtitle" id="stat-best-day-date">That's dedication!</p>
-          </div>
-        </div>
-
-        <!-- Slide 6: IDE of Choice -->
-        <div class="slide slide-editors" id="slide-6">
-          <div class="slide-content">
-            <h3 class="slide-section-title">Your IDE of Choice</h3>
-            <div class="editor-list" id="editor-list"></div>
-          </div>
-        </div>
-
-        <!-- Slide 7: Dev OS -->
-        <div class="slide slide-os" id="slide-7">
-          <div class="slide-content">
-            <h3 class="slide-section-title">Your Dev OS</h3>
-            <div class="os-list" id="os-list"></div>
-          </div>
-        </div>
-
-        <!-- Slide 8: Coding Streak -->
-        <div class="slide slide-stat" id="slide-8">
-          <div class="slide-content">
-            <p class="stat-label">Longest Streak</p>
-            <h2 class="stat-value" id="stat-streak">0</h2>
-            <p class="stat-unit">days in a row</p>
-            <p class="stat-subtitle" id="stat-streak-subtitle">Unstoppable!</p>
-          </div>
-        </div>
-
-        <!-- Slide 9: Busiest Month + Weekday vs Weekend -->
-        <div class="slide slide-busiest" id="slide-9">
-          <div class="slide-content">
-            <h3 class="slide-section-title">Your Peak Month</h3>
-            <div class="busiest-card" id="busiest-card"></div>
-            <div class="weekday-card" id="weekday-card" style="margin-top: 30px;"></div>
-          </div>
-        </div>
-
-        <!-- Slide 10: Polyglot Score -->
-        <div class="slide slide-stat" id="slide-10">
-          <div class="slide-content">
-            <p class="stat-label">Polyglot Score</p>
-            <h2 class="stat-value" id="stat-polyglot">0</h2>
-            <p class="stat-unit" id="stat-polyglot-label">languages used</p>
-            <p class="stat-subtitle" id="stat-polyglot-subtitle">Jack of all trades!</p>
-          </div>
-        </div>
-
-        <!-- Slide 11: Final Card (merged with outro) -->
-        <div class="slide slide-final-card" id="slide-11">
-          <div class="slide-content">
-            <div id="final-card" class="final-card"></div>
-            <button id="download-wrapped-btn" class="download-btn">Download PNG</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Navigation -->
-      <div class="slides-nav">
-        <button id="prev-slide" class="nav-btn">←</button>
-        <div class="slides-indicators" id="slides-indicators"></div>
-        <button id="next-slide" class="nav-btn">→</button>
-      </div>
-    </div>
-  </div>
-
-    <script src="main.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" integrity="sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <nav class="slides-nav" aria-label="Slides">
+      <button type="button" id="prev-slide" class="nav-btn" aria-label="Previous slide">←</button>
+      <span class="counter" id="slide-counter"></span>
+      <button type="button" id="next-slide" class="nav-btn" aria-label="Next slide">→</button>
+    </nav>
+  </main>
 </body>
 </html>
