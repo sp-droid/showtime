@@ -2,6 +2,8 @@ import json
 import hashlib
 import argparse
 import re
+import unicodedata
+from html import escape
 from datetime import datetime
 from pathlib import Path
 
@@ -72,6 +74,10 @@ with open("assets/templates/favicon.html", 'r', encoding='utf-8') as file:
     favicon = file.read()
 with open("assets/templates/googleAnalytics.html", 'r', encoding='utf-8') as file:
     googleAnalytics = file.read()
+with open("assets/templates/topbar-reader.html", 'r', encoding='utf-8') as file:
+    HTMLtopbarReader = file.read()
+with open("assets/data/reader-strings.json", 'r', encoding='utf-8') as file:
+    readerStrings = json.load(file)
 
 def findFood(text):
     text = re.sub(r"<[^>]+>", "", text)
@@ -125,13 +131,22 @@ if not args.index_only:
     with open("assets/templates/recipes/recipe.html", "r", encoding="utf-8") as file:
         template = file.read()
     render_signature = hashlib.sha256(
-        (template + HTMLtopbar + favicon + googleAnalytics).encode("utf-8")
+        (template + HTMLtopbarReader + json.dumps(readerStrings) + favicon + googleAnalytics).encode("utf-8")
         + Path(__file__).read_bytes()
         + food_properties_path.read_bytes()
     ).hexdigest()
 
 # List existing recipes
-recipes = sorted(Path("content/recipes").glob("*.json"))
+# Translations sit next to a recipe as e.g. pizza.es.json and only need the translated fields.
+recipes = sorted(path for path in Path("content/recipes").glob("*.json") if "." not in path.stem)
+
+def recipeLanguages(path):
+    return [code for code in readerStrings if code == "en" or path.with_name(f"{path.stem}.{code}.json").exists()]
+
+
+def pageName(stem, language):
+    return stem if language == "en" else f"{stem}.{language}"
+
 
 # Lightweight cache so we can avoid re-processing recipe
 # JSON files whose size hasn't changed since the last run.
@@ -149,20 +164,282 @@ def should_skip_recipe(path: Path, cache: dict) -> bool:
     """Return True if the recipe JSON should be skipped based on size cache."""
     try:
         size = path.stat().st_size
+        translations = [path.with_name(f"{path.stem}.{code}.json") for code in recipeLanguages(path) if code != "en"]
+        if translations:
+            size = "+".join(str(file.stat().st_size) for file in [path, *translations])
     except FileNotFoundError:
         # New or missing file: must process.
         return False
 
     key = str(path)
     prev = cache.get(key)
-    output_path = Path("pages/recipes") / f"{path.stem}.html"
+    outputs = [Path("pages/recipes") / f"{pageName(path.stem, code)}.html" for code in recipeLanguages(path)]
     if (prev is not None and prev.get("size") == size
             and prev.get("renderSignature") == render_signature
-            and output_path.exists()):
+            and all(output.exists() for output in outputs)):
         return True
 
     cache[key] = {"size": size, "renderSignature": render_signature}
     return False
+
+def slugFor(label, used):
+    base = unicodedata.normalize("NFKD", label).encode("ascii", "ignore").decode().lower()
+    base = re.sub(r"[^a-z0-9]+", "-", base).strip("-") or "section"
+    slug, count = base, 2
+    while slug in used:
+        slug, count = f"{base}-{count}", count + 1
+    used.add(slug)
+    return slug
+
+
+def renderInstructions(lines):
+    """Turn instruction lines into HTML: "- " lines are numbered steps, the rest paragraphs."""
+    parts = []
+    numbered_steps_open = False
+    for line in lines:
+        if line.startswith("- "):
+            if not numbered_steps_open:
+                parts.append("<ol>")
+                numbered_steps_open = True
+            parts.append(f"<li>{line[2:]}</li>")
+            continue
+        if numbered_steps_open:
+            parts.append("</ol>")
+            numbered_steps_open = False
+        if line:
+            parts.append(f"<p>{line}</p>")
+    if numbered_steps_open:
+        parts.append("</ol>")
+    return "".join(parts)
+
+
+def splitStages(lines, default_title):
+    """Split instructions at "# " lines. Text before the first one stays with the first stage."""
+    stages = [[default_title, []]]
+    named = False
+    for line in lines:
+        if line.startswith("# "):
+            if named:
+                stages.append([line[2:], []])
+            else:
+                stages[0][0] = line[2:]
+                named = True
+        else:
+            stages[-1][1].append(line)
+    return named, stages
+
+
+def renderLanguageMenu(stem, language, languages):
+    label = (
+        '<i class="fa-solid fa-globe" aria-hidden="true"></i>'
+        f'<span class="reader-language__name">{readerStrings[language]["language"]}</span>'
+        f'<span class="reader-language__code">{language.upper()}</span>'
+    )
+    if len(languages) < 2:
+        return f'<span class="reader-language"><span class="reader-language__label">{label}</span></span>'
+    links = "".join(
+        f'<li><a lang="{code}" hreflang="{code}" href="{pageName(stem, code)}.html"'
+        + (' aria-current="true"' if code == language else "")
+        + f'>{readerStrings[code]["language"]}</a></li>'
+        for code in languages
+    )
+    return (
+        f'<details class="reader-language"><summary class="reader-language__label">{label}'
+        f'<i class="fa-solid fa-caret-down" aria-hidden="true"></i></summary><ul>{links}</ul></details>'
+    )
+
+
+def renderSections(sections, text):
+    """Build the left menu and the section cards, which the reader shows one at a time."""
+    menu, cards, previous_group = "", "", ""
+    for number, section in enumerate(sections, 1):
+        group = section.get("group", "")
+        label = f'<span class="reader-menu__group">{group}</span>' if group and group != previous_group else ""
+        classes = "reader-menu__item"
+        if number == 1: classes += " is-current"
+        if previous_group and not group: classes += " is-after-group"
+        previous_group = group
+        menu += f'<li class="{classes}">{label}<a class="reader-menu__link" href="#{section["id"]}">{section["title"]}</a></li>'
+        heading = "" if number == 1 else (
+            (f'<p class="reader-eyebrow">{group}</p>' if group else "")
+            + f'<h2 class="reader-step__title">{number}. {section["title"]}{section.get("note", "")}</h2>'
+        )
+        cards += (
+            f'<section class="reader-step" id="{section["id"]}" aria-label="{escape(section["title"])}">'
+            f'<div class="reader-step__card">{heading}{section["html"]}</div></section>\n'
+        )
+    return f'<nav aria-label="{text["sections"]}"><ol class="reader-menu">{menu}</ol></nav>', cards
+
+
+def renderRecipe(recipe, stem, language, languages):
+    """Render one recipe page. `recipe` is the English source, which also drives icons and nutrition."""
+    text = readerStrings[language]
+    shown = recipe
+    if language != "en":
+        with open(f"content/recipes/{stem}.{language}.json", "r", encoding="utf-8") as file:
+            shown = {**recipe, **json.load(file)}
+    flags = recipe["flags"]
+    total_time = flags["prepTime"] if flags["totalTime"] == "Idem" else flags["totalTime"]
+
+    # Overview
+    photo_path = Path("assets/img/recipes") / f"{stem}.jpg"
+    if photo_path.exists():
+        hero_media = f'<img src="../../assets/img/recipes/{stem}.jpg" alt="Photo of {escape(shown["name"])}">'
+        backdrop = f'<div class="recipe-backdrop" style="background-image: url(\'../../assets/img/recipes/{stem}.jpg\')" aria-hidden="true"></div>'
+        image_url = f'https://sp-droid.github.io/showtime/assets/img/recipes/{stem}.jpg'
+        open_graph_image = (
+            f'<meta name="image" property="og:image" content="{image_url}">\n'
+            f'    <meta property="og:image:secure_url" content="{image_url}">\n'
+            '    <meta property="og:image:type" content="image/jpg">\n'
+            '    <meta property="og:image:width" content="1188">\n'
+            '    <meta property="og:image:height" content="665">'
+        )
+    else:
+        hero_media = '<div class="recipe-hero-placeholder" role="img" aria-label="Photo coming soon"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Photo coming soon</span></div>'
+        backdrop = ''
+        open_graph_image = ''
+    cuisine_image = Path("assets/img/icons") / f'cuisine{flags["cuisine"]}.png'
+    cuisine_icon = (
+        f'<img src="../../assets/img/icons/{cuisine_image.name}" alt="">'
+        if cuisine_image.exists() else '<i class="fa-solid fa-globe" aria-hidden="true"></i>'
+    )
+    facts = "".join(
+        f'<div class="recipe-fact{extra}"><span class="recipe-fact__icon">{icon}</span><strong>{text[key]}</strong><span>{value}</span></div>'
+        for key, value, icon, extra in [
+            ("difficulty", flags["difficulty"], f'<img src="../../assets/img/icons/difficulty{flags["difficulty"]}.png" alt="">', ""),
+            ("cuisine", flags["cuisine"], cuisine_icon, ""),
+            ("prepTime", flags["prepTime"], '<img src="../../assets/img/icons/prepTime.png" alt="">', " recipe-fact--time"),
+            ("totalTime", total_time, '<img src="../../assets/img/icons/totalTime.png" alt="">', " recipe-fact--time"),
+        ]
+    )
+    origin = shown["origin"].strip()
+    origin_block = (
+        f'<div class="recipe-origin"><span>{text["origin"]}</span><p>{origin}</p></div>'
+        if origin and origin not in ("-", "No information") else ""
+    )
+    overview = (
+        f'<div class="recipe-photo">{hero_media}</div><div class="recipe-facts">{facts}</div>'
+        f'<div class="recipe-overview"><p class="reader-eyebrow">{categoryIcon(recipe["category"]) or ""} {recipe["category"]}</p>'
+        f'<h1>{shown["name"]}</h1><p>{shown["description"]}</p>{origin_block}</div>'
+    )
+
+    # Ingredients. Nutrition and emojis always come from the English names, matched by position.
+    nutrition = pd.DataFrame(columns=nutrition_columns)
+    emojis = []
+    for group in recipe["ingredients"].values():
+        for ingredient in group:
+            food = detectFood(ingredient)
+            nutrition = getNutrition(ingredient, nutrition, food)
+            emojis.append(food_emojis.get(detectEmojiFood(ingredient, food)))
+    ingredients = ""
+    position = 0
+    for group, items in shown["ingredients"].items():
+        if group:
+            ingredients += f"<h3>{group}</h3>"
+        ingredients += "<ul>"
+        for ingredient in items:
+            emoji = emojis[position] if position < len(emojis) else None
+            position += 1
+            prefix = f'<span aria-hidden="true">{emoji}</span> ' if isinstance(emoji, str) and emoji else ''
+            ingredients += f"<li>{prefix}{ingredient}</li>"
+        ingredients += "</ul>"
+    portions = text["serving" if recipe["portions"] == 1 else "servings"].replace("{n}", str(recipe["portions"]))
+    utensils = "".join(
+        f'<div class="recipe-utensil"><img src="../../assets/img/icons/utensil{utensil}.png" alt=""><span>{utensil}</span></div>'
+        for utensil in recipe["utensils"]
+    )
+    if utensils:
+        utensils = f'<h3>{text["utensils"]}</h3><div class="recipe-utensils">{utensils}</div>'
+
+    used = {"overview", "ingredients", "steps", "variations", "nutrition", "disqus_thread", "reader-drawer", "site-navigation"}
+    sections = [
+        {"id": "overview", "title": text["overview"], "html": overview},
+        {"id": "ingredients", "title": text["ingredients"], "note": f" <small>{portions}</small>",
+         "html": f'<div class="recipe-body">{ingredients}{utensils}</div>'},
+    ]
+
+    # Steps, one section per named stage, each with the ingredients at hand
+    recall = (
+        f'<details class="recipe-recall"><summary>{text["ingredients"]} <small>{portions}</small></summary>'
+        f'<div class="recipe-body recipe-recall__list">{ingredients}</div></details>'
+    )
+    named, stages = splitStages(shown["instructions"], text["steps"])
+    for number, (title, lines) in enumerate(stages):
+        sections.append({
+            "id": "steps" if number == 0 else slugFor(title, used),
+            "title": title,
+            "group": text["steps"] if named else "",
+            "html": f'{recall}<div class="recipe-body">{renderInstructions(lines)}</div>',
+        })
+
+    if shown["variants"]:
+        variants = "<ul><li>" + "</li><li>".join(str(elem) for elem in shown["variants"]) + "</li></ul>"
+        sections.append({"id": "variations", "title": text["variations"], "html": f'<div class="recipe-body">{variants}</div>'})
+
+    # Nutrition, tips and comments
+    def nutritionRow(name, serving, total, unit, extra=""):
+        return (
+            f'<div class="recipe-nutrition__row{extra}"><span>{name}</span><span>'
+            f'<span class="recipe-nutrition__value" data-serving="{serving}" data-total="{total}">{serving}</span>{unit}</span></div>'
+        )
+
+    main_nutrients = ["Calories", "Fat", "Carbohydrates", "Sugar", "Protein"]
+    rows = ""
+    for nutrient in main_nutrients:
+        total = sum(nutrition[nutrient].values)
+        extra = {"Calories": " recipe-nutrition__row--main", "Sugar": " recipe-nutrition__row--sub"}.get(nutrient, "")
+        rows += nutritionRow(nutrient, int(total/recipe["portions"]), int(total), " kcal" if nutrient == "Calories" else " g", extra)
+    for nutrient in [elem for elem in nutrient_columns if elem not in main_nutrients]:
+        total = int(sum(nutrition[nutrient].values)/DRI[nutrient]*100)
+        value = int(sum(nutrition[nutrient].values)/DRI[nutrient]/recipe["portions"]*100)
+        if value < 5: continue
+        rows += nutritionRow(nutrientNames[nutrient], value, total, "% DV")
+    nutrition_card = (
+        '<div class="recipe-nutrition"><div class="recipe-nutrition__head">'
+        '<button type="button" class="recipe-nutrition__toggle" title="Switch between per serving and whole recipe">Per serving</button>'
+        f'</div>{rows}</div>'
+    )
+    tips = "".join(
+        f"<h3>{kind} tip</h3><p>{tip}</p>"
+        for kind in ("culinary", "serving") for tip in shown["tips"][kind]
+    )
+    tips_card = f'<div class="recipe-tips">{tips}</div>' if tips else ""
+    sections.append({
+        "id": "nutrition",
+        "title": text["nutritionTips" if tips else "nutrition"],
+        "html": f'<div class="recipe-body recipe-end">{nutrition_card}{tips_card}</div>'
+                f'<div class="recipe-comments" role="region" aria-label="{text["comments"]}"><div id="disqus_thread"></div></div>',
+    })
+
+    menu, steps = renderSections(sections, text)
+    alternates = "" if len(languages) < 2 else "\n    ".join(
+        f'<link rel="alternate" hreflang="{code}" href="https://pabloarbelo.com/pages/recipes/{pageName(stem, code)}.html">'
+        for code in languages
+    )
+    values = {
+        "HTMLtopbar": HTMLtopbarReader,
+        "topbarTitle": escape(shown["name"]),
+        "topbarTime": text["timeTotal"].replace("{t}", total_time),
+        "firstStep": "overview",
+        "languageMenu": renderLanguageMenu(stem, language, languages),
+        "lang": language,
+        "name": escape(shown["name"]),
+        "description": escape(shown["description"]),
+        "openGraphImage": open_graph_image,
+        "alternates": alternates,
+        "backdrop": backdrop,
+        "menu": menu,
+        "steps": steps,
+        "stepCount": str(len(sections)),
+        "favicon": favicon,
+        "googleAnalytics": googleAnalytics,
+        "rootFolder": "../../",
+        **{key: text[key] for key in ("sections", "back", "next", "allRecipes")},
+    }
+    content = template
+    for key, value in values.items():
+        content = content.replace("{{" + key + "}}", value)
+    return content
 
 # Load each file, edit the template accordingly and save as a new html
 index_entries = []
@@ -216,160 +493,11 @@ for recipePath in pbar:
         pbar.set_postfix_str(f"Current recipe: {recipePath.stem}, skipped: {skipped}")
         continue
 
-    content = template
-
-    content = content.replace("{{baseName}}", recipePath.stem)
-    content = content.replace("{{name}}", recipe["name"])
-    photo_path = Path("assets/img/recipes") / f"{recipePath.stem}.jpg"
-    if photo_path.exists():
-        hero_media = f'<img src="../../assets/img/recipes/{recipePath.stem}.jpg" alt="Photo of {recipe["name"]}">'
-        backdrop = f'<div class="recipe-backdrop" style="background-image: url(\'../../assets/img/recipes/{recipePath.stem}.jpg\')" aria-hidden="true"></div>'
-        image_url = f'https://sp-droid.github.io/showtime/assets/img/recipes/{recipePath.stem}.jpg'
-        open_graph_image = (
-            f'<meta name="image" property="og:image" content="{image_url}">\n'
-            f'    <meta property="og:image:secure_url" content="{image_url}">\n'
-            '    <meta property="og:image:type" content="image/jpg">\n'
-            '    <meta property="og:image:width" content="1188">\n'
-            '    <meta property="og:image:height" content="665">'
-        )
-    else:
-        hero_media = '<div class="recipe-hero-placeholder" role="img" aria-label="Photo coming soon"><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Photo coming soon</span></div>'
-        backdrop = ''
-        open_graph_image = ''
-    content = content.replace("{{heroMedia}}", hero_media)
-    content = content.replace("{{backdrop}}", backdrop)
-    content = content.replace("{{openGraphImage}}", open_graph_image)
-    content = content.replace("{{categoryIcon}}", categoryIcon(recipe["category"]))
-    content = content.replace("{{category}}", recipe["category"])
-    content = content.replace("{{description}}", recipe["description"])
-    origin = recipe["origin"].strip()
-    origin_block = (
-        f'<div class="recipe-origin"><span>Origin</span><p>{origin}</p></div>'
-        if origin and origin not in ("-", "No information") else ""
-    )
-    content = content.replace("{{originBlock}}", origin_block)
-
-    content = content.replace("{{difficulty}}", recipe["flags"]["difficulty"])
-    cuisine = recipe["flags"]["cuisine"]
-    cuisine_image = Path("assets/img/icons") / f"cuisine{cuisine}.png"
-    cuisine_icon = (
-        f'<img src="../../assets/img/icons/{cuisine_image.name}" alt="{cuisine} cuisine icon">'
-        if cuisine_image.exists() else '<i class="fa-solid fa-globe" aria-hidden="true"></i>'
-    )
-    content = content.replace("{{cuisineIcon}}", cuisine_icon)
-    content = content.replace("{{cuisine}}", cuisine)
-    content = content.replace("{{prepTime}}", recipe["flags"]["prepTime"])
-    total_time = recipe["flags"]["totalTime"]
-    content = content.replace("{{totalTime}}", recipe["flags"]["prepTime"] if total_time == "Idem" else total_time)
-
-    content = content.replace("{{portions}}", str(recipe["portions"]))
-    content = content.replace("{{servingUnit}}", "serving" if recipe["portions"] == 1 else "servings")
-
-    ingredients = ""
-    nutrition = pd.DataFrame(columns=nutrition_columns)
-    for group in recipe["ingredients"]:
-        if group:
-            ingredients += f"<h3>{group}</h3>"
-        ingredients += "<ul>"
-        for ingredient in recipe["ingredients"][group]:
-            food = detectFood(ingredient)
-            nutrition = getNutrition(ingredient, nutrition, food)
-            emoji = food_emojis.get(detectEmojiFood(ingredient, food))
-            prefix = f'<span aria-hidden="true">{emoji}</span> ' if isinstance(emoji, str) and emoji else ''
-            ingredients += f"<li>{prefix}{ingredient}</li>"
-        ingredients += "</ul>"
-    content = content.replace("{{ingredients}}", ingredients)
-
-    utensils_section = ""
-    if recipe["utensils"]:
-        utensils = "".join(
-            f'<div class="recipeUtensil"><img src="../../assets/img/icons/utensil{utensil}.png" alt=""><span>{utensil}</span></div>'
-            for utensil in recipe["utensils"]
-        )
-        utensils_section = (
-            '<h2>Utensils</h2><div class="recipeUtensils">'
-            + utensils + '</div><hr>'
-        )
-    content = content.replace("{{utensilsSection}}", utensils_section)
-
-    instruction_parts = []
-    numbered_steps_open = False
-    for line in recipe["instructions"]:
-        if line.startswith("- "):
-            if not numbered_steps_open:
-                instruction_parts.append("<ol>")
-                numbered_steps_open = True
-            instruction_parts.append(f"<li>{line[2:]}</li>")
-            continue
-        if numbered_steps_open:
-            instruction_parts.append("</ol>")
-            numbered_steps_open = False
-        if not line:
-            continue
-        if line.startswith("# "):
-            instruction_parts.append(f"<h3>{line[2:]}</h3>")
-        else:
-            instruction_parts.append(f"<p>{line}</p>")
-    if numbered_steps_open:
-        instruction_parts.append("</ol>")
-    instructions = "".join(instruction_parts)
-    content = content.replace("{{instructions}}", instructions)
-
-    variants_section = ""
-    if recipe["variants"]:
-        variants = "<ul><li>" + "</li><li>".join(str(elem) for elem in recipe["variants"]) + "</li></ul>"
-        variants_section = f"<hr><h2>Variations</h2>{variants}"
-    content = content.replace("{{variantsSection}}", variants_section)
-
-    for nutrient in ["Calories","Fat","Carbohydrates","Sugar","Protein"]:
-        total = sum(nutrition[nutrient].values)
-        value = int(total/recipe["portions"])
-        name = "{{nutrition"+nutrient+"}}"
-        content = content.replace(name, f'<span class="recipe-nutrition__value" data-serving="{value}" data-total="{int(total)}">{value}</span>')
-
-    nutritionExtra = ""
-    for nutrient in [elem for elem in nutrient_columns if elem not in ["Calories","Fat","Carbohydrates","Sugar","Protein"]]:
-        name = nutrientNames[nutrient]
-        total = int(sum(nutrition[nutrient].values)/DRI[nutrient]*100)
-        value = int(sum(nutrition[nutrient].values)/DRI[nutrient]/recipe["portions"]*100)
-        if value < 5: continue
-        nutritionExtra += f'<div class="recipe-nutrition__row"><span>{name}</span><span><span class="recipe-nutrition__value" data-serving="{value}" data-total="{total}">{value}</span>% DV</span></div>'
-    content = content.replace("{{nutritionExtra}}", nutritionExtra)
-
-    nTips = len(recipe["tips"]["culinary"])+len(recipe["tips"]["serving"])
-    if nTips == 0: tips = ""
-    else:
-        tips = ""
-        i = 0
-        for tip in recipe["tips"]["culinary"]:
-            i += 1
-            tips += f'<h4>CULINARY TIP</h4><p>{tip}</p>'
-            if i != nTips: tips += '<hr>'
-        for tip in recipe["tips"]["serving"]:
-            i += 1
-            tips += f'<h4>SERVING TIP</h4><p>{tip}</p>'
-            if i != nTips: tips += '<hr>'
-        tips = f"""<div class="recipeEndCard recipe-tip-card">
-                    <div>
-                        <i class="fas fa-apple-alt" aria-hidden="true"></i>
-                    </div>
-                    <div>
-                        {tips}
-                    </div>
-                </div>"""
-    content = content.replace("{{tips}}", tips)
-
-    # Inject shared layout fragments (same as complete.py)
-    # Root folder for individual recipes is two levels up
-    # from pages/recipes/*.html -> site root.
-    rootFolder = "../../"
-    content = content.replace("{{HTMLtopbar}}", HTMLtopbar)
-    content = content.replace("{{favicon}}", favicon)
-    content = content.replace("{{googleAnalytics}}", googleAnalytics)
-    content = content.replace("{{rootFolder}}", rootFolder)
-
-    with open(f"pages/recipes/{recipePath.stem}.html", "w", encoding="utf-8") as file:
-        file.write("\n".join(line.rstrip() for line in content.split("\n")))
+    languages = recipeLanguages(recipePath)
+    for language in languages:
+        content = renderRecipe(recipe, recipePath.stem, language, languages)
+        with open(f"pages/recipes/{pageName(recipePath.stem, language)}.html", "w", encoding="utf-8") as file:
+            file.write("\n".join(line.rstrip() for line in content.split("\n")))
 
 with open("assets/templates/recipes.html", "r", encoding="utf-8") as file:
     content = file.read()

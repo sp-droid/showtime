@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>WebGPU | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page blog-post-page--with-toc">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="23" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="WebGPU">WebGPU</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,33 +50,31 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">23 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Reference</p>
-                <h1>WebGPU</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2025-03-13">March 13th, 2025</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>23 min read</span>
-                </div>
-            </header>
-<aside class="blog-post-sidebar"><nav class="blog-post-toc" aria-label="On this page"><p class="blog-post-toc__title">On this page</p><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">The standard</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Implementations as of 2025</a></li><li><a href="#post-section-3">Components</a></li><li><a href="#post-section-4">Useful documentation</a><ul class="blog-post-toc__list"><li><a href="#post-section-5">Equivalent nomenclature</a></li><li><a href="#post-section-6">Built-in inputs</a></li><li><a href="#post-section-7">Copying data back to the CPU</a></li><li><a href="#post-section-8">Benchmarking GPU functions</a></li><li><a href="#post-section-9">Common problems</a></li><li><a href="#post-section-10">Optimization techniques</a></li></ul></li><li><a href="#post-section-11">Algorithms</a><ul class="blog-post-toc__list"><li><a href="#post-section-12">Parallel reduction</a><ul class="blog-post-toc__list"><li><a href="#post-section-13">Min, max, argmin and argmax variants</a></li></ul></li><li><a href="#post-section-14">PseudoRandom Number generator</a></li></ul></li></ul></li></ul></nav></aside>
-            <article class="blog-post-article" aria-label="WebGPU">
-<details class="blog-post-toc-mobile"><summary>On this page <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><nav aria-label="On this page"><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">The standard</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Implementations as of 2025</a></li><li><a href="#post-section-3">Components</a></li><li><a href="#post-section-4">Useful documentation</a><ul class="blog-post-toc__list"><li><a href="#post-section-5">Equivalent nomenclature</a></li><li><a href="#post-section-6">Built-in inputs</a></li><li><a href="#post-section-7">Copying data back to the CPU</a></li><li><a href="#post-section-8">Benchmarking GPU functions</a></li><li><a href="#post-section-9">Common problems</a></li><li><a href="#post-section-10">Optimization techniques</a></li></ul></li><li><a href="#post-section-11">Algorithms</a><ul class="blog-post-toc__list"><li><a href="#post-section-12">Parallel reduction</a><ul class="blog-post-toc__list"><li><a href="#post-section-13">Min, max, argmin and argmax variants</a></li></ul></li><li><a href="#post-section-14">PseudoRandom Number generator</a></li></ul></li></ul></li></ul></nav></details>
-                <div class="markdown-body" id="HTMLpost"><p>I'm writing this article to serve me as a repository for information on WebGPU as I'm learning it. It covers useful links, architecture description and some non-flashy -but still very important- algorithms implemented on it.</p>
-<h1 id="post-section-1" tabindex="-1">The standard</h1>
-<p>WebGPU is a modern graphics and compute <abbr title="Application Programming Interface">API</abbr> standard developed over the last few years, built as a performant method to bridge graphics programming between different platforms:</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#the-standard">The standard</a><ul class="reader-menu__sub"><li><a href="#implementations-as-of-2025">Implementations as of 2025</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#components">Components</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#useful-documentation">Useful documentation</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#equivalent-nomenclature">Equivalent nomenclature</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#built-in-inputs">Built-in inputs</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#copying-data-back-to-the-cpu">Copying data back to the CPU</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#benchmarking-gpu-functions">Benchmarking GPU functions</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#common-problems">Common problems</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#optimization-techniques">Optimization techniques</a></li><li class="reader-menu__item"><span class="reader-menu__group">Algorithms</span><a class="reader-menu__link" href="#parallel-reduction">Parallel reduction</a><ul class="reader-menu__sub"><li><a href="#min-max-argmin-and-argmax-variants">Min, max, argmin and argmax variants</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#pseudorandom-number-generator">PseudoRandom Number generator</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="35" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Reference</p><h1>WebGPU</h1><div class="reader-meta"><time datetime="2025-03-13">March 13th, 2025</time><span>23 min read</span></div></header><div class="markdown-body"><p>I'm writing this article to serve me as a repository for information on WebGPU as I'm learning it. It covers useful links, architecture description and some non-flashy -but still very important- algorithms implemented on it.</p>
+</div></div></section>
+<section class="reader-step" id="the-standard" data-words="380" aria-label="The standard"><div class="reader-step__card"><h2 class="reader-step__title">2. The standard</h2><div class="markdown-body"><p>WebGPU is a modern graphics and compute <abbr title="Application Programming Interface">API</abbr> standard developed over the last few years, built as a performant method to bridge graphics programming between different platforms:</p>
 <ul>
 <li><strong>Metal</strong>, an <abbr title="Application Programming Interface">API</abbr> for Apple products. I'm mentioning it first because apparently it's the one WebGPU is most similar to.</li>
 <li><strong>Vulkan</strong>, open source and very low level.</li>
@@ -86,7 +87,7 @@
 </ul>
 <p>As you can see, there were a myriad of solutions, each with its own syntax and shader language, for each operating system, GPU or even for each period of time. What if there was a single top level <abbr title="Application Programming Interface">API</abbr> that chose which one to use but always exposed the same behavior to the user? And so WebGPU was born from the joint effort between the partners behind those APIs.</p>
 <p>WebGPU's shader language is called WGSL. The syntax is quite similar to Rust, in fact, even though for now highlight.js doesn't officially support WGSL I could reproduce a similar highlight by setting the language to Rust.</p>
-<h4 id="post-section-2" tabindex="-1">Implementations as of 2025</h4>
+<h4 id="implementations-as-of-2025" tabindex="-1">Implementations as of 2025</h4>
 <p>There are 3 different ways of tapping into the standard:</p>
 <ul>
 <li>For the web* in JS, through the <strong>WebGPU JS</strong> <abbr title="Application Programming Interface">API</abbr></li>
@@ -96,8 +97,8 @@
 <p>*: It's also available for native apps through some of the JS runtime environments like Node.js</p>
 <p>If you are a beginner in strongly typed languages, I recommend to build a few small projects through the JS <abbr title="Application Programming Interface">API</abbr> first, so you don't need to worry about garbage collection. I find it quite easy to get into it in this way. This <a href="https://codelabs.developers.google.com/your-first-webgpu-app">tutorial</a> was especially good.</p>
 <p>So, WebGPU is the GPU <abbr title="Application Programming Interface">API</abbr> with the biggest backing in history, not so low level, with access to compute shaders, performant and allows its use both for web and native apps, multiplatform in terms of OS but also in terms of the GPU vendor itself... for me it's quite hard to pass on it.</p>
-<h2 id="post-section-3" tabindex="-1">Components</h2>
-<p>The execution flow goes as follows:</p>
+</div></div></section>
+<section class="reader-step" id="components" data-words="292" aria-label="Components"><div class="reader-step__card"><h2 class="reader-step__title">3. Components</h2><div class="markdown-body"><p>The execution flow goes as follows:</p>
 <ol>
 <li>Request adapter and device</li>
 <li>Create buffers, shaders and pipeline</li>
@@ -133,13 +134,13 @@
 <li><strong>Compute</strong> shaders. General purpose computation without fixed inputs/outputs.</li>
 </ul>
 <p>Apart from the components, it's useful to know WebGPU uses clip space coordinates where the center is the origin of a double-unit square.</p>
-<h2 id="post-section-4" tabindex="-1">Useful documentation</h2>
-<ul>
+</div></div></section>
+<section class="reader-step" id="useful-documentation" data-words="6" aria-label="Useful documentation"><div class="reader-step__card"><h2 class="reader-step__title">4. Useful documentation</h2><div class="markdown-body"><ul>
 <li><a href="https://www.w3.org/TR/WGSL/">Official documentation</a></li>
 <li><a href="https://webgpufundamentals.org/webgpu/lessons/webgpu-limits-and-features.html">Adapter/device limits &amp; features</a></li>
 </ul>
-<h3 id="post-section-5" tabindex="-1">Equivalent nomenclature</h3>
-<table>
+</div></div></section>
+<section class="reader-step" id="equivalent-nomenclature" data-words="56" aria-label="Equivalent nomenclature"><div class="reader-step__card"><h2 class="reader-step__title">5. Equivalent nomenclature</h2><div class="markdown-body"><table>
 <thead>
 <tr>
 <th>Concept</th>
@@ -186,8 +187,8 @@
 </tbody>
 </table>
 <p>I personally like using thread, warp, workgroup and dispatch.</p>
-<h3 id="post-section-6" tabindex="-1">Built-in inputs</h3>
-<table>
+</div></div></section>
+<section class="reader-step" id="built-in-inputs" data-words="488" aria-label="Built-in inputs"><div class="reader-step__card"><h2 class="reader-step__title">6. Built-in inputs</h2><div class="markdown-body"><table>
 <thead>
 <tr>
 <th><strong>Builtin Name</strong></th>
@@ -319,21 +320,22 @@
 </tr>
 </tbody>
 </table>
-<h3 id="post-section-7" tabindex="-1">Copying data back to the CPU</h3>
-<p>We need:</p>
+</div></div></section>
+<section class="reader-step" id="copying-data-back-to-the-cpu" data-words="116" aria-label="Copying data back to the CPU"><div class="reader-step__card"><h2 class="reader-step__title">7. Copying data back to the CPU</h2><div class="markdown-body"><p>We need:</p>
 <ul>
 <li>A source, a GPU buffer defined with the flag <code>GPUBufferUsage.COPY_SRC</code></li>
 <li>An intermediate or staging buffer</li>
 </ul>
-<pre><code class="language-js"><span class="hljs-keyword">const</span> stagingBuffer = device.<span class="hljs-title function_">createBuffer</span>({
+<div class="reader-code"><div class="reader-code__bar"><span>JavaScript</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> stagingBuffer = device.<span class="hljs-title function_">createBuffer</span>({
     <span class="hljs-attr">size</span>: <span class="hljs-number">4</span>,
     <span class="hljs-attr">usage</span>: <span class="hljs-title class_">GPUBufferUsage</span>.<span class="hljs-property">COPY_DST</span> | <span class="hljs-title class_">GPUBufferUsage</span>.<span class="hljs-property">MAP_READ</span>
 });
 </code></pre>
+</div>
 <ul>
 <li>Define copy and synchronize devices, just before submitting the instructions</li>
 </ul>
-<pre><code class="language-js">encoder.<span class="hljs-title function_">copyBufferToBuffer</span>(sourceBuffer, <span class="hljs-number">0</span>, stagingBuffer, <span class="hljs-number">0</span>, <span class="hljs-number">4</span>);
+<div class="reader-code"><div class="reader-code__bar"><span>JavaScript</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-js">encoder.<span class="hljs-title function_">copyBufferToBuffer</span>(sourceBuffer, <span class="hljs-number">0</span>, stagingBuffer, <span class="hljs-number">0</span>, <span class="hljs-number">4</span>);
 device.<span class="hljs-property">queue</span>.<span class="hljs-title function_">submit</span>([encoder.<span class="hljs-title function_">finish</span>()]);
 
 <span class="hljs-comment">// Wait for GPU work to finish and map the buffer for CPU access</span>
@@ -342,11 +344,12 @@ device.<span class="hljs-property">queue</span>.<span class="hljs-title function
 <span class="hljs-comment">// console.log(data[0]);</span>
 stagingBuffer.<span class="hljs-title function_">unmap</span>();
 </code></pre>
+</div>
 <p>This is also a (bad) way to benchmark the time it takes for the instructions to be sent and the kernel to be launched. It's not optimal because it depends on CPU/GPU schedules, making it only somewhat reliable when the program is running constantly under a heavy load.</p>
-<h3 id="post-section-8" tabindex="-1">Benchmarking GPU functions</h3>
-<p>This is taken from this <a href="https://webgpufundamentals.org/webgpu/lessons/webgpu-timing.html">website</a> I mentioned earlier, and it's a method to benchmark kernel executing time only, so although it may vary it doesn't depend on the CPU schedule and ability to synchronize. I modified the helper class to remove the asserts and convert the output to microseconds. The class:</p>
+</div></div></section>
+<section class="reader-step" id="benchmarking-gpu-functions" data-words="297" aria-label="Benchmarking GPU functions"><div class="reader-step__card"><h2 class="reader-step__title">8. Benchmarking GPU functions</h2><div class="markdown-body"><p>This is taken from this <a href="https://webgpufundamentals.org/webgpu/lessons/webgpu-timing.html">website</a> I mentioned earlier, and it's a method to benchmark kernel executing time only, so although it may vary it doesn't depend on the CPU schedule and ability to synchronize. I modified the helper class to remove the asserts and convert the output to microseconds. The class:</p>
 <details><summary>TimingHelper class</summary>
-<pre><code class="language-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">TimingHelper</span> {
+<div class="reader-code"><div class="reader-code__bar"><span>JavaScript</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-js"><span class="hljs-keyword">class</span> <span class="hljs-title class_">TimingHelper</span> {
     #canTimestamp;
     #device;
     #querySet;
@@ -439,9 +442,10 @@ stagingBuffer.<span class="hljs-title function_">unmap</span>();
     }
 }
 </code></pre>
+</div>
 </details>
 <p>Get an instance and use it in place of the encoder:</p>
-<pre><code class="language-js"><span class="hljs-keyword">const</span> timingHelper = <span class="hljs-keyword">new</span> <span class="hljs-title class_">TimingHelper</span>(device);
+<div class="reader-code"><div class="reader-code__bar"><span>JavaScript</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-js"><span class="hljs-keyword">const</span> timingHelper = <span class="hljs-keyword">new</span> <span class="hljs-title class_">TimingHelper</span>(device);
 ...
 <span class="hljs-keyword">const</span> encoder = device.<span class="hljs-title function_">createCommandEncoder</span>();
 ...
@@ -452,24 +456,27 @@ computePass.<span class="hljs-title function_">end</span>();
 device.<span class="hljs-property">queue</span>.<span class="hljs-title function_">submit</span>([encoder.<span class="hljs-title function_">finish</span>()]);
 <span class="hljs-keyword">const</span> gpuTime = timingHelper.<span class="hljs-title function_">getResult</span>(); <span class="hljs-comment">// Microseconds</span>
 </code></pre>
-<h3 id="post-section-9" tabindex="-1">Common problems</h3>
-<ul>
+</div>
+</div></div></section>
+<section class="reader-step" id="common-problems" data-words="234" aria-label="Common problems"><div class="reader-step__card"><h2 class="reader-step__title">9. Common problems</h2><div class="markdown-body"><ul>
 <li><strong>Memory race conditions</strong>. Happens when memory is accessed at the same time by multiple threads. For example, if a thread needs to add a plus 1 to a position in global or shared memory this could raise a race condition:</li>
 </ul>
-<pre><code class="language-vhdl">  globalarray[i] += <span class="hljs-number">1</span>;
+<div class="reader-code"><div class="reader-code__bar"><span>VHDL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-vhdl">  globalarray[i] += <span class="hljs-number">1</span>;
 </code></pre>
+</div>
 <p>Under the hood, the thread will create a local copy of the value, add plus one and then deposit it. It's not instantaneous so you can understand how problematic it can be when multiple threads are tasked to do the same thing. In shared memory there is a function to synchronize threads and we can use it to deal with it. For global memory there are atomic operations.</p>
 <ul>
 <li><strong>Unsigned integer underflows</strong>. When one has to look in the previous position in an array, checking with unsigned integers can cause problems if handled incorrectly:</li>
 </ul>
-<pre><code class="language-rust">  <span class="hljs-keyword">if</span> (cellX - <span class="hljs-number">1</span> &gt;= <span class="hljs-number">0</span>) <span class="hljs-comment">// Wrong. If cellX == 0u, cellX - 1 will underflow into the max UINT32, which is &gt; 0</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust">  <span class="hljs-keyword">if</span> (cellX - <span class="hljs-number">1</span> &gt;= <span class="hljs-number">0</span>) <span class="hljs-comment">// Wrong. If cellX == 0u, cellX - 1 will underflow into the max UINT32, which is &gt; 0</span>
   <span class="hljs-keyword">if</span> (cellX &gt; <span class="hljs-number">0</span>) <span class="hljs-comment">// Correct way.</span>
 </code></pre>
+</div>
 <ul>
 <li><strong>Shared bank memory conflicts.</strong> Available shared memory is divided into 32 bit banks. A conflict arises when two threads in the same warp attempt to access the same bank simultaneously, for which access is then serialized, slowing things down the more threads get in queue. An exception is when all threads in a warp attempt to do so; there is no conflict because data is broadcasted.</li>
 </ul>
-<h3 id="post-section-10" tabindex="-1">Optimization techniques</h3>
-<p>GPU scheduling:</p>
+</div></div></section>
+<section class="reader-step" id="optimization-techniques" data-words="448" aria-label="Optimization techniques"><div class="reader-step__card"><h2 class="reader-step__title">10. Optimization techniques</h2><div class="markdown-body"><p>GPU scheduling:</p>
 <ul>
 <li><strong>Minimize GPU-CPU memory transfers.</strong> Unless it's some small value at every frame or some 1-time transfer, it's too expensive.</li>
 <li><strong>Use bind groups smartly.</strong> They affect the way things are cached in GPU memory, therefore you want to group similar purpose buffers with each other. I.e. buffers that are copied frequently into the CPU (each frame) vs. buffers that are uploaded just once.</li>
@@ -505,13 +512,13 @@ device.<span class="hljs-property">queue</span>.<span class="hljs-title function
 </li>
 </ul>
 <p>I think these become second-hand as you learn WebGPU and deal with its challenges.</p>
-<h2 id="post-section-11" tabindex="-1">Algorithms</h2>
-<h3 id="post-section-12" tabindex="-1">Parallel reduction</h3>
-<p>This is loosely based on NVIDIA's <a href="https://developer.download.nvidia.com/../../content/blog/assets/cuda/files/reduction.pdf">webinar</a> on parallel reduction. As a note, GPUs have changed quite a bit since then, and apparently there are slightly better methods now, but I'll stick to the basics. The task is to sum the integers in an array. I've also included these single-threaded CPU &amp; GPU versions for comparison:</p>
-<pre><code class="language-js"><span class="hljs-comment">// CPU ST</span>
+</div></div></section>
+<section class="reader-step" id="parallel-reduction" data-words="2215" aria-label="Parallel reduction"><div class="reader-step__card"><p class="reader-eyebrow">Algorithms</p><h2 class="reader-step__title">11. Parallel reduction</h2><div class="markdown-body"><p>This is loosely based on NVIDIA's <a href="https://developer.download.nvidia.com/../../content/blog/assets/cuda/files/reduction.pdf">webinar</a> on parallel reduction. As a note, GPUs have changed quite a bit since then, and apparently there are slightly better methods now, but I'll stick to the basics. The task is to sum the integers in an array. I've also included these single-threaded CPU &amp; GPU versions for comparison:</p>
+<div class="reader-code"><div class="reader-code__bar"><span>JavaScript</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-js"><span class="hljs-comment">// CPU ST</span>
 <span class="hljs-keyword">const</span> sum = numberArray.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">accumulator, currentValue</span>) =&gt;</span> accumulator + currentValue, <span class="hljs-number">0</span>);
 </code></pre>
-<pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = 1</span>
+</div>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = 1</span>
 <span class="hljs-comment">// GPU ST</span>
 @compute @<span class="hljs-title function_ invoke__">workgroup_size</span>(<span class="hljs-number">1</span>)
 <span class="hljs-keyword">fn</span> <span class="hljs-title function_">sumST</span>() {
@@ -524,10 +531,11 @@ device.<span class="hljs-property">queue</span>.<span class="hljs-title function
     outputGlobal[<span class="hljs-number">0</span>] = sum;
 }
 </code></pre>
+</div>
 <p>For the rest of the functions I measured the time using the method mentioned earlier in the benchmarking subsection (so I'm not counting kernel launch delay and data transfers). Now let's do a parallel reduction. The method basically consists in treating the workgroup as a tree where data is summed up from the leaves (all threads) to the root (thread 0) in parallel. In the first few methods described here, each thread 0 of every workgroup deposits its sum on a smaller auxiliary array, which means multiple kernel launches are necessary if <code>data.length &lt; WORKGROUP_SIZE</code>. <strong>V1 - Interleaved addressing:</strong></p>
 <p><img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*Y1wOMUBsnJt9dV9iHUYhyQ.png" alt="Parallel reduction scheme (V0). @Source@NVIDIA"></p>
 <p>Parallel reduction relies on shared memory by first having each thread copying in parallel from global memory, which greatly speeds up things afterwards as access to shared memory are very fast. To ensure race-conditions don't happen, we also have to raise workgroup-level synchronization barriers.</p>
-<pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = ceil(data.length / WORKGROUP_SIZE)</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = ceil(data.length / WORKGROUP_SIZE)</span>
 <span class="hljs-comment">// V1 - Interleaved addressing</span>
 var&lt;workgroup&gt; sdata: array&lt;<span class="hljs-type">u32</span>, WORKGROUP_SIZE&gt;;
 @compute @<span class="hljs-title function_ invoke__">workgroup_size</span>(WORKGROUP_SIZE)
@@ -554,6 +562,7 @@ var&lt;workgroup&gt; sdata: array&lt;<span class="hljs-type">u32</span>, WORKGRO
     }
 }
 </code></pre>
+</div>
 <p>Once copied into shared memory, each thread loops in powers of two and checks if its own ID is a multiple of twice of that. So in the first iteration s=1 and only evenly numbered threads work, in the 2<sup>nd</sup> one s=2 and only threads 0, 4, 8 work, then 0, 8, 16, then 0, 16, 32... and so on. Each thread copies the value in memory i+1, i+2, i+4, etc. The process continues until the sum is collected at 0. This is much faster the single-threaded alternatives for any decently sized array. But it has problems:</p>
 <ul>
 <li>Each workgroup processes <strong>1 data point per thread</strong>, so the first kernel will launch <code>ceil(data.length/WORKGROUP_SIZE)</code>. There is a max number of dispatches per kernel, so after a certain size you will have to change that option if possible, increase workgroup size... Apart from this, if the computation is light, the optimal number of points each thread should be handling is &gt; 1. Half of the threads also do not nothing after retrieving the data from global memory.</li>
@@ -563,7 +572,7 @@ var&lt;workgroup&gt; sdata: array&lt;<span class="hljs-type">u32</span>, WORKGRO
 </ul>
 <p>Let's change the inner loop, <strong>V2 - Interleaved addressing with stridden index</strong>:</p>
 <p><img src="https://raw.githubusercontent.com/mateuszbuda/GPUExample/master/reduce2.png" alt="V1. Source@NVIDIA"></p>
-<pre><code class="language-rust"><span class="hljs-comment">// V2 - Interleaved addressing with stridden index</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// V2 - Interleaved addressing with stridden index</span>
 ...
 		<span class="hljs-keyword">let</span> <span class="hljs-variable">index</span> = <span class="hljs-number">2</span>*s*localID;
 		<span class="hljs-keyword">if</span> (index &lt; WORKGROUP_SIZE) {
@@ -571,6 +580,7 @@ var&lt;workgroup&gt; sdata: array&lt;<span class="hljs-type">u32</span>, WORKGRO
  		}
 ...
 </code></pre>
+</div>
 <p>Now we built the index directly, removing the costly % operator and indexing (in the first iteration) with the first half of threads, so removing the divergence. This however introduced new issues:</p>
 <ul>
 <li>
@@ -586,7 +596,7 @@ var&lt;workgroup&gt; sdata: array&lt;<span class="hljs-type">u32</span>, WORKGRO
 </ul>
 <p><strong>V3 - Sequential addressing</strong>:</p>
 <p><img src="https://miro.medium.com/v2/resize:fit:1100/format:webp/1*Slpu0FWHir7RIMMcAqN1xg.png" alt="V2. Source@NVIDIA"></p>
-<pre><code class="language-rust"><span class="hljs-comment">// V3 - Sequential addressing</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// V3 - Sequential addressing</span>
 ...
 <span class="hljs-keyword">for</span> (var s = WORKGROUP_SIZE/<span class="hljs-number">2</span>; s &gt; <span class="hljs-number">0</span>; s &gt;&gt;= <span class="hljs-number">1</span>) {
     <span class="hljs-keyword">if</span> (localID &lt; s) {
@@ -596,17 +606,19 @@ var&lt;workgroup&gt; sdata: array&lt;<span class="hljs-type">u32</span>, WORKGRO
 }
 ...
 </code></pre>
+</div>
 <p>Notice how both issues are fixed. With respect to the cache, thread i is always summing up whatever is on bank i plus something else. Regarding the memory conflicts, in the first iteration bank i is accessed twice by the same thread, and from there on there are no further problems.</p>
 <p>This also fixed the sparse access pattern by utilizing a coalesced access approach, so there's left only one issue left, doing more work per thread. V4 deals with this to some extent, loading <em>two</em> values instead. Consequently, the number of workgroups need to be halved. <strong>V4 - First add during load:</strong></p>
-<pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = ceil(data.length / WORKGROUP_SIZE / 2)</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = ceil(data.length / WORKGROUP_SIZE / 2)</span>
 <span class="hljs-comment">// V4 - First add during load</span>
 ...
 <span class="hljs-keyword">let</span> <span class="hljs-variable">globalID</span> = workgroupID * WORKGROUP_SIZE*<span class="hljs-number">2</span> + localID;
 sdata[localID] = inputGlobal[globalID] + inputGlobal[globalID + WORKGROUP_SIZE];
 ...
 </code></pre>
+</div>
 <p>Workgroup sizes should be chosen (to help with performance) on multiples of 32 and equal or larger than 64 threads (the code assumes this), due to the size of warps. This means we can unroll our loop, saving on instructions. In NVIDIA's example, V4 only unrolled up to 32 so skip to <strong>V6 - Unrolled loop</strong>:</p>
-<pre><code class="language-rust"><span class="hljs-comment">// V6 - Unrolled loop</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// V6 - Unrolled loop</span>
 ...
 <span class="hljs-keyword">if</span> (WORKGROUP_SIZE &gt;= <span class="hljs-number">2048</span>) { <span class="hljs-keyword">if</span> (localID &lt; <span class="hljs-number">1024</span>) { sdata[localID] += sdata[localID + <span class="hljs-number">1024</span>]; } <span class="hljs-title function_ invoke__">workgroupBarrier</span>();}
 <span class="hljs-keyword">if</span> (WORKGROUP_SIZE &gt;= <span class="hljs-number">1024</span>) { <span class="hljs-keyword">if</span> (localID &lt; <span class="hljs-number">512</span>) { sdata[localID] += sdata[localID + <span class="hljs-number">512</span>]; } <span class="hljs-title function_ invoke__">workgroupBarrier</span>();}
@@ -621,6 +633,7 @@ sdata[localID] = inputGlobal[globalID] + inputGlobal[globalID + WORKGROUP_SIZE];
 <span class="hljs-keyword">if</span> (localID &lt; <span class="hljs-number">1</span>) { sdata[localID] += sdata[localID + <span class="hljs-number">1</span>]; } <span class="hljs-title function_ invoke__">workgroupBarrier</span>();
 ...
 </code></pre>
+</div>
 <p>Notice we skipped the previous example. In V5 Mark unrolls it only for the first 32 threads (which belong to the same warp), and then performs a SIMD add operation between them, not requiring any barriers or shared memory. This is faster but in WebGPU SIMD operations are a relatively new feature (late 2024) and need a few extra steps, so it's left for the final parts of this guide.</p>
 <p>He then analyzes algorithm complexity and cites Brent's theorem that says each thread should sum <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>o</mi><mo stretchy="false">(</mo><mi>l</mi><mi>o</mi><mi>g</mi><mi>N</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">o(logN)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">o</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">o</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mclose">)</span></span></span></span> elements, due to the intrinsic cost of combining parallel and sequential processing. He goes even further, explaining there are other motives to increase elements per thread:</p>
 <ul>
@@ -633,7 +646,7 @@ sdata[localID] = inputGlobal[globalID] + inputGlobal[globalID + WORKGROUP_SIZE];
 <li>If using somewhat expensive atomic operations to achieve the result in one kernel, the more work a thread does, the fewer atomic operations are needed.</li>
 </ul>
 <p>Let's briefly explain the concept of <em>latency-hiding</em>. Memory load and instruction latency are the most common latencies, and for GPUs they usually are in that order of importance too. Threads typically stall while waiting for these, and the GPU microprocessor switches between them to achieve much higher throughputs. This is the reason many threads should be ran so those latencies play a smaller role. On the other hand increasing the load per thread can make the stall period small in comparison, and there is a balance to be found between thread load and count. <strong>V7.1 - Multiple elements per thread:</strong></p>
-<pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = ceil(data.length / WORKGROUP_SIZE / COARSE_FACTOR)</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// Number of workgroups = ceil(data.length / WORKGROUP_SIZE / COARSE_FACTOR)</span>
 <span class="hljs-comment">// V7.1 - Multiple elements per thread</span>
 ...
 <span class="hljs-keyword">let</span> <span class="hljs-variable">globalID</span> = workgroupID * WORKGROUP_SIZE*<span class="hljs-number">2</span> + localID;
@@ -650,16 +663,18 @@ var sum = <span class="hljs-number">0</span>u;
 sdata[localID] = sum;
 ...
 </code></pre>
+</div>
 <p>V7.1 is different than what Mark wrote because at first I did not understand its kernel launch and accessing pattern. I decided to leave it in because it's easier to understand, albeit I'm sure not as efficient. This coarse factor increases the number of elements each thread processes. NVIDIA's webinar ends here, but we keep going. Next in line is making use of atomic operations, to make the reduction in 1 single kernel launch instead of many for large arrays.   <strong>V8 - Single pass reduction with atomics:</strong></p>
-<pre><code class="language-rust"><span class="hljs-comment">// V8 - Single pass reduction with atomics</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// V8 - Single pass reduction with atomics</span>
 ...
 <span class="hljs-keyword">if</span> (localID == <span class="hljs-number">0</span>) {
     <span class="hljs-title function_ invoke__">atomicAdd</span>(&amp;outputGlobalAtomic, sdata[<span class="hljs-number">0</span>]);
 }
 ...
 </code></pre>
+</div>
 <p>This makes the kernel launch cleaner for us and faster in some cases. There is also another way of achieving a single-pass via two-step reduction, but the kernel practically doubles, it still needs a temporary vector, a variable to store how many workgroups are left... and in my tests it was not the fastest either so I'm going to skip it. Next in line is the use of the subgroups (warps) extension to get that SIMD level parallelism. I'll be posting the entire function this time as they are the ones I'm going to be using. <strong>V9 - Single pass reduction with atomics through subgroups:</strong></p>
-<pre><code class="language-rust">@compute @<span class="hljs-title function_ invoke__">workgroup_size</span>(WORKGROUP_SIZE) <span class="hljs-comment">// V9 - Single pass reduction with atomics through subgroups</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust">@compute @<span class="hljs-title function_ invoke__">workgroup_size</span>(WORKGROUP_SIZE) <span class="hljs-comment">// V9 - Single pass reduction with atomics through subgroups</span>
 <span class="hljs-keyword">fn</span> <span class="hljs-title function_">sumReduce9</span>(
     @<span class="hljs-title function_ invoke__">builtin</span>(local_invocation_id) local_invocation_id: vec3u,
     @<span class="hljs-title function_ invoke__">builtin</span>(workgroup_id) workgroup_id: vec3u
@@ -683,8 +698,9 @@ sdata[localID] = sum;
     }
 }
 </code></pre>
+</div>
 <p>Extremely simple. Instead of proper parallel reduction, each warp is commanded to sum up values and choose 1 thread each to upload the value to an atomic variable. The downside is, many atomic operations, but in my tests it's sometimes the fastest even for large arrays. Now a combination of the two, <strong>V10 - Single pass reduction with atomics, hybrid:</strong></p>
-<pre><code class="language-rust">@compute @<span class="hljs-title function_ invoke__">workgroup_size</span>(WORKGROUP_SIZE) <span class="hljs-comment">// V10 - Single pass reduction with atomics, hybrid (shared memory and subgroups)</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust">@compute @<span class="hljs-title function_ invoke__">workgroup_size</span>(WORKGROUP_SIZE) <span class="hljs-comment">// V10 - Single pass reduction with atomics, hybrid (shared memory and subgroups)</span>
 <span class="hljs-keyword">fn</span> <span class="hljs-title function_">sumReduce10</span>(
     @<span class="hljs-title function_ invoke__">builtin</span>(local_invocation_id) local_invocation_id: vec3u,
     @<span class="hljs-title function_ invoke__">builtin</span>(workgroup_id) workgroup_id: vec3u,
@@ -721,11 +737,12 @@ sdata[localID] = sum;
     }
 }
 </code></pre>
+</div>
 <p>So, a mixture of some of the approaches described previously: a parallel reduction in shared memory with sequential addressing, the use of coarse factors to increase individual thread load, atomic operations to allow for single passes and finally a warp SIMD operation. As a final point, these functions were benchmarked and averaged 3x50 times, 4096x4096 array, workgroup size 1024, coarse factor 32 on a NVIDIA RTX 2060 12GB. Results for the CPU-ST (~86 ms on i5-12400) and GPU-naive (~670 ms) versions weren't included in the graph as they were too slow in comparison.</p>
 <div class="flourish-embed flourish-chart" data-src="visualisation/24553198"><noscript><img src="https://public.flourish.studio/visualisation/24553198/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
-<h4 id="post-section-13" tabindex="-1">Min, max, argmin and argmax variants</h4>
+<h4 id="min-max-argmin-and-argmax-variants" tabindex="-1">Min, max, argmin and argmax variants</h4>
 <p>I'm leaving also some other useful computations using parallel reduction (only the parts that change):</p>
-<pre><code class="language-rust"><span class="hljs-comment">// Minimum</span>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-comment">// Minimum</span>
 ...
 var minValue = MAX_UINT32;
 ...
@@ -739,9 +756,10 @@ var minValue = MAX_UINT32;
 <span class="hljs-comment">// The operation done in each part of the unrolled loop, with id1 and id2 the first and second elements</span>
 
 </code></pre>
-<h3 id="post-section-14" tabindex="-1">PseudoRandom Number generator</h3>
-<p>PCG hash <abbr title="Pseudorandom number">PRN</abbr> generator:</p>
-<pre><code class="language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">randomU32</span>(seed: <span class="hljs-type">u32</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u32</span> { <span class="hljs-comment">// PCG hash random int generator</span>
+</div>
+</div></div></section>
+<section class="reader-step" id="pseudorandom-number-generator" data-words="110" aria-label="PseudoRandom Number generator"><div class="reader-step__card"><p class="reader-eyebrow">Algorithms</p><h2 class="reader-step__title">12. PseudoRandom Number generator</h2><div class="markdown-body"><p>PCG hash <abbr title="Pseudorandom number">PRN</abbr> generator:</p>
+<div class="reader-code"><div class="reader-code__bar"><span>WGSL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-rust"><span class="hljs-keyword">fn</span> <span class="hljs-title function_">randomU32</span>(seed: <span class="hljs-type">u32</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u32</span> { <span class="hljs-comment">// PCG hash random int generator</span>
     <span class="hljs-keyword">let</span> <span class="hljs-variable">state</span> = seed * <span class="hljs-number">747796405</span>u + <span class="hljs-number">2891336453</span>u;
     <span class="hljs-keyword">let</span> <span class="hljs-variable">word</span> = ((state &gt;&gt; ((state &gt;&gt; <span class="hljs-number">28</span>u) + <span class="hljs-number">4</span>u)) ^ state) * <span class="hljs-number">277803737</span>u;
     <span class="hljs-title function_ invoke__">return</span> (word &gt;&gt; <span class="hljs-number">22</span>u) ^ word;
@@ -752,20 +770,19 @@ var minValue = MAX_UINT32;
     <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">f32</span>(<span class="hljs-title function_ invoke__">randomU32</span>(seed))/<span class="hljs-title function_ invoke__">f32</span>(MAX_UINT32);
 }
 </code></pre>
-<p>This is a simple PCG hash-based pseudo-random number generator. It can be used to generate random integers or floats based on a seed value. The <code>randomU32</code> function generates a random unsigned 32-bit integer, while the <code>randomF32</code> function generates a random float in the range [0, 1).</p>
 </div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Reference</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+<p>This is a simple PCG hash-based pseudo-random number generator. It can be used to generate random integers or floats based on a seed value. The <code>randomU32</code> function generates a random unsigned 32-bit integer, while the <code>randomF32</code> function generates a random float in the range [0, 1).</p>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 12</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -779,5 +796,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

@@ -50,6 +50,7 @@
   {
     "title": "WebGPU",
     "file": "webgpu",
+    "split": 3,
     "tag": "Reference",
     "date": "13/03/2025"
   },
@@ -68,6 +69,7 @@
   {
     "title": "Markdown cheat sheet and tools explanation",
     "file": "md-cheat-sheet",
+    "split": 1,
     "tag": "Reference",
     "date": "07/09/2024"
   },

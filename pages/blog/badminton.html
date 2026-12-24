@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>Badminton | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page blog-post-page--with-toc">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="10" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#progress" title="Badminton">Badminton</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,55 +50,52 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">10 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Personal</p>
-                <h1>Badminton</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2026-09-26">September 26th, 2026</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>10 min read</span>
-                </div>
-            </header>
-<aside class="blog-post-sidebar"><nav class="blog-post-toc" aria-label="On this page"><p class="blog-post-toc__title">On this page</p><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Progress</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Summary</a></li><li><a href="#post-section-3">Injury log</a></li><li><a href="#post-section-4">Training per week, through time</a></li></ul></li><li><a href="#post-section-5">Interesting studies</a></li><li><a href="#post-section-6">Personal opinions</a><ul class="blog-post-toc__list"><li><a href="#post-section-7">Equipment</a></li><li><a href="#post-section-8">Training</a></li></ul></li></ul></nav></aside>
-            <article class="blog-post-article" aria-label="Badminton">
-<details class="blog-post-toc-mobile"><summary>On this page <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><nav aria-label="On this page"><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Progress</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Summary</a></li><li><a href="#post-section-3">Injury log</a></li><li><a href="#post-section-4">Training per week, through time</a></li></ul></li><li><a href="#post-section-5">Interesting studies</a></li><li><a href="#post-section-6">Personal opinions</a><ul class="blog-post-toc__list"><li><a href="#post-section-7">Equipment</a></li><li><a href="#post-section-8">Training</a></li></ul></li></ul></nav></details>
-                <div class="markdown-body" id="HTMLpost"><h1 id="post-section-1" tabindex="-1">Progress</h1>
-<p>The first time I ever touched a badminton racket happened during a physical education class in high school, just to learn the rules and play with each other over a few weeks. I really liked it. Next time was during my bachelors in university in 2018, I bought a badminton racket for 30 € and played every now and then with my friends. I tried looking for lessons and I did join one a couple times but it was pretty basic. I should've searched for a club. Then in 2024 I finally did, at 15zero in Milan, Italy, during my master's degree.</p>
-<h2 id="post-section-2" tabindex="-1">Summary</h2>
-<p><strong>Q1Q2 2026</strong> — Long breaks from work and a left-shoulder injury; rehab and return to play; started training with Camilla’s group at Palabadminton; Bacone course felt socially unwelcoming; own training, power, cardio, and reaction work improving; won a singles match in Florence after a close three-set battle; need much more 1v1 practice.</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#progress">Progress</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#summary">Summary</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#injury-log">Injury log</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#training-per-week-through-time">Training per week, through time</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#interesting-studies">Interesting studies</a></li><li class="reader-menu__item"><span class="reader-menu__group">Personal opinions</span><a class="reader-menu__link" href="#equipment">Equipment</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#training">Training</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="progress" data-words="102" aria-label="Progress"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Personal</p><h1>Badminton</h1><div class="reader-meta"><time datetime="2026-09-26">September 26th, 2026</time><span>10 min read</span></div></header><h2 class="reader-step__title">1. Progress</h2><div class="markdown-body"><p>The first time I ever touched a badminton racket happened during a physical education class in high school, just to learn the rules and play with each other over a few weeks. I really liked it. Next time was during my bachelors in university in 2018, I bought a badminton racket for 30 € and played every now and then with my friends. I tried looking for lessons and I did join one a couple times but it was pretty basic. I should've searched for a club. Then in 2024 I finally did, at 15zero in Milan, Italy, during my master's degree.</p>
+</div></div></section>
+<section class="reader-step" id="summary" data-words="202" aria-label="Summary"><div class="reader-step__card"><h2 class="reader-step__title">2. Summary</h2><div class="markdown-body"><p><strong>Q1Q2 2026</strong> — Long breaks from work and a left-shoulder injury; rehab and return to play; started training with Camilla’s group at Palabadminton; Bacone course felt socially unwelcoming; own training, power, cardio, and reaction work improving; won a singles match in Florence after a close three-set battle; need much more 1v1 practice.</p>
 <p><strong>Q4 2025</strong> — Joined first competitive course; stronger training environment and good coaching; entered two singles tournaments and lost first round; noticeable progress by December; working on posture, shot selection, and doubles rotation; solid Christmas social tournament; improving rear-court backhand and experimenting with training.</p>
 <p><strong>Q3 2025</strong> — Milan summer badminton: heat, mosquitoes, rain, suffering. 🔥🦟☔😓</p>
 <p><strong>Q1Q2 2025</strong> — Basic adult course had limited value; improved precision and technique through stronger free-play opponents; hip injury badly affected lunges for months; recovered in time for the summer social tournament; won 7/9 games but missed the podium after one poor result.</p>
 <p><strong>Q4 2024</strong> — Switching to feather shuttles helped a lot; found real enjoyment in badminton; good natural speed from weight training despite poor footwork; steady gains in precision and doubles game sense; improved emotional control and sportsmanship.</p>
 <p><strong>Before Sep 2024</strong> — Generally weak level; main long-term improvement was racket feel and comfort.</p>
-<h2 id="post-section-3" tabindex="-1">Injury log</h2>
-<p>My ankle has gone into hyper-extension quite a few times while playing but never got anything more than a scare. I can roll my ankle and put a lot of weight on it so I'll probably be fine on this at least.</p>
+</div></div></section>
+<section class="reader-step" id="injury-log" data-words="400" aria-label="Injury log"><div class="reader-step__card"><h2 class="reader-step__title">3. Injury log</h2><div class="markdown-body"><p>My ankle has gone into hyper-extension quite a few times while playing but never got anything more than a scare. I can roll my ankle and put a lot of weight on it so I'll probably be fine on this at least.</p>
 <p><strong>Mid 2026</strong> - <strong>Left shoulder</strong> (I'm right-handed) acute strain. It wasn't related to badminton I think, but it made me skip 3 weeks. I couldn't sleep without a throbbing pain at some point, used ibuprofen for 1 week (first oral, then topical)... I could not move my arm 1 single bit towards the front or side, ok towards the back.</p>
 <p><strong>Late 2025</strong> - Small strain on my <strong>index finger ligament</strong> responsible of stabilising it when it moves sideways. Hurt when holding a heavy pan for example, because the weight rests on the index laterally. Healed in a month after soft racket drills first and then isometric finger holds.</p>
 <p><strong>Early 2025</strong> - Hit <strong>near my eye</strong>, on my temple (zygomatic bone) with a racket frame. Positioning mistake and lack of awareness from my teammate ended up in me getting hit. I had to wait for a couple minutes to regain composure at it really hurt, the area was tender for 2 weeks.</p>
 <p><strong>Early 2025</strong> - Strain on my <strong>hips</strong>. I got over-training issues after going from 4 h to 12 h of play every weekend, combined with no hip strengthening on my routine and technique problems. Didn't heal for 3-4 months while playing. I tried many things, but what healed it was active rest. Hip flexion, extension, abduction and adduction, with increasing light weights and skipping a weekend without playing.</p>
 <p><strong>Early 2021</strong> - <strong>Spontaneous pneumothorax</strong> two or three days after diving on concrete floor, playing with friends. I had had surgery on both lungs when I was 15 and 17, and therefore this shouldn't have happened, so I think that me being on the thinner side, having little muscle and the impact on the floor loosened some stuff. I had 3 on my right lung over the next months, did a CT scan and revealed many lung bullae on the left one too. Since then I haven't had any, and I've had worse falls. It's just a particular issue of mine I had growing up.</p>
 <p><strong>Late 2018</strong> - Strain on my <strong>shoulder rotator cuff</strong> from bad technique on overhead shots. Healed in 3 months on its own, not playing.</p>
-<h2 id="post-section-4" tabindex="-1">Training per week, through time</h2>
-<p><strong>Q1Q2Q3 2026</strong> - borderline sporadic, periods of playing 3 times a week, training on my own twice, periods of playing once per week.</p>
+</div></div></section>
+<section class="reader-step" id="training-per-week-through-time" data-words="176" aria-label="Training per week, through time"><div class="reader-step__card"><h2 class="reader-step__title">4. Training per week, through time</h2><div class="markdown-body"><p><strong>Q1Q2Q3 2026</strong> - borderline sporadic, periods of playing 3 times a week, training on my own twice, periods of playing once per week.</p>
 <p><strong>Q4 2025</strong> - 1.5 h of formal training, 7-8 in total, I'm trying to get all my gym days back, switch up my routine to single sets to true failure, full body every other day. In between heavy racket drills. I'm also trying to get at least 1 day of cardio in there, though I can see it improving already without it. Also added short isometrics (body-weight lunge, squat and fingertip plank) morning/night for tendon health. I take some collagen, protein and vitamin c every two days before the full body workouts.</p>
 <p><strong>Q3 2025</strong> - Summer is very hard to play this in Milan. Scorching hot, humid, mosquitoes biting while I play... Only go a couple times in July-August.</p>
 <p><strong>Q1Q2 2025</strong> - 12 h of play, 6 after injury, I skip many gym days. I start doing heavy racket drills.</p>
 <p><strong>Q4 2024</strong> - 2-4 h of play, about 3 h of strength training</p>
-<h1 id="post-section-5" tabindex="-1">Interesting studies</h1>
-<h5>Edel et al. (2024), “Metabolic profile in elite badminton match play and training drills,” European Journal of Sport Science.</h5>
+</div></div></section>
+<section class="reader-step" id="interesting-studies" data-words="234" aria-label="Interesting studies"><div class="reader-step__card"><h2 class="reader-step__title">5. Interesting studies</h2><div class="markdown-body"><h5 id="edel-et-al-2024-metabolic-profile-in-elite-badminton-match-play-and-training-drills-european-journal-of-sport-science" tabindex="-1">Edel et al. (2024), “Metabolic profile in elite badminton match play and training drills,” European Journal of Sport Science.</h5>
 <p>This study made professional players play for 15+15 minutes with a 5 minute rest in between, measuring their energy consumption split into 3 categories:</p>
 <table>
 <thead>
@@ -127,9 +127,8 @@
 </ul>
 <p>During short 10-30 s rallies, they found glycolysis only contributed 1-2%, whereas in longer 50 s it could rise to around 12%. They also found there was no significant difference between the first and second set.</p>
 <p>What this means is that badminton is too intense to rely fully on aerobic metabolism, but not long enough to switch to anaerobic consistently. So, how do we optimize our training knowing this? I don't know the exact answer to this yet. Perhaps find time to train in a way that you can give your absolute maximum effort, and recover just in time to do it again without fatigue, with the same intensity.</p>
-<h1 id="post-section-6" tabindex="-1">Personal opinions</h1>
-<h2 id="post-section-7" tabindex="-1">Equipment</h2>
-<p>Summary for a <strong>new</strong> person that wants to train seriously. You will learn to change some stuff on your journey, it's pointless to want to be perfect at the beginning:</p>
+</div></div></section>
+<section class="reader-step" id="equipment" data-words="793" aria-label="Equipment"><div class="reader-step__card"><p class="reader-eyebrow">Personal opinions</p><h2 class="reader-step__title">6. Equipment</h2><div class="markdown-body"><p>Summary for a <strong>new</strong> person that wants to train seriously. You will learn to change some stuff on your journey, it's pointless to want to be perfect at the beginning:</p>
 <table>
 <thead>
 <tr>
@@ -189,8 +188,8 @@
 <p><strong>Clothing</strong>. Indoor sports t-shirt, dry-fit style works well. If you sweat a lot consider wristbands to stop sweat getting into the hand, and headbands to stop it from getting into your eyes.</p>
 </li>
 </ul>
-<h2 id="post-section-8" tabindex="-1">Training</h2>
-<ul>
+</div></div></section>
+<section class="reader-step" id="training" data-words="101" aria-label="Training"><div class="reader-step__card"><p class="reader-eyebrow">Personal opinions</p><h2 class="reader-step__title">7. Training</h2><div class="markdown-body"><ul>
 <li><strong>Stop playing if you notice lasting pain</strong> while playing. When recovering, focus on improving technique, you are most likely doing something wrong.</li>
 <li><strong>Warm up legs.</strong></li>
 <li><strong>Eat and drink after training</strong> for better recovery.</li>
@@ -200,19 +199,17 @@
 <li>Keep the <strong>racket up</strong></li>
 <li>In doubles, if you are in front, don't look back. If you are behind, look where your teammate is.</li>
 </ul>
-</div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Personal</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 7</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -226,5 +223,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

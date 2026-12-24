@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>Internship at the European Space Agency | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page ">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="6" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="Internship at the European Space Agency">Internship at the European Space Agency</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,35 +50,33 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">6 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Personal</p>
-                <h1>Internship at the European Space Agency</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2023-12-31">December 31st, 2023</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>6 min read</span>
-                </div>
-            </header>
-
-            <article class="blog-post-article" aria-label="Internship at the European Space Agency">
-
-                <div class="markdown-body" id="HTMLpost"><p>My <abbr title="European Space Agency">ESA</abbr> internship took place during 2023 at the European Astronaut Centre (Cologne, Germany), as <abbr title="Machine learning">ML</abbr> and software engineer for the CAVES &amp; Pangaea group. Concretely, I contributed to Pangaea internal development projects under the mentorship of Igor Drozdovsky. Pangaea is a course for the training of astronauts in geology focused on extraterrestrial analog environments, taking them (as of 2023) to 4 locations with different geologic characteristics: Lofoten (Norway), Ries crater (Germany), Bletterbach (Dolomites, Italy) and the island of Lanzarote (Spain). I come from Lanzarote by the way!</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#mineral-spectra-ml-classifier">Mineral Spectra ML Classifier</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#data-portal-proof-of-concept">Data Portal Proof of Concept</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#human-aspect">Human Aspect</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="114" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Personal</p><h1>Internship at the European Space Agency</h1><div class="reader-meta"><time datetime="2023-12-31">December 31st, 2023</time><span>6 min read</span></div></header><div class="markdown-body"><p>My <abbr title="European Space Agency">ESA</abbr> internship took place during 2023 at the European Astronaut Centre (Cologne, Germany), as <abbr title="Machine learning">ML</abbr> and software engineer for the CAVES &amp; Pangaea group. Concretely, I contributed to Pangaea internal development projects under the mentorship of Igor Drozdovsky. Pangaea is a course for the training of astronauts in geology focused on extraterrestrial analog environments, taking them (as of 2023) to 4 locations with different geologic characteristics: Lofoten (Norway), Ries crater (Germany), Bletterbach (Dolomites, Italy) and the island of Lanzarote (Spain). I come from Lanzarote by the way!</p>
 <img src="https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2019/01/lunar_setting/19205792-1-eng-GB/Lunar_setting_pillars.jpg" alt="Lanzarote is of geologic interest due to its recent volcanic activity. Source@esa.int" style="zoom:50%;" />
 <p>As this is work, I won't share any concrete details.</p>
-<h2>Mineral Spectra <abbr title="Machine learning">ML</abbr> Classifier</h2>
-<p>Among other tasks, Igor manages a fluctuating group of interns that research and develop mineral/element recognition tools for the field trips. I arrived in July and the annual Pangaea tour was going to take place in September, when they would visit Lanzarote. My immediate goal was to design and train an <abbr title="Machine learning">ML</abbr> classifier that would be executed on a device called <abbr title="Electronic field-book">EFB</abbr> when an astronaut picked up a rock and used the handheld <abbr title="Visible and near-infrared portion of the electromagnetic spectrum">VNIR</abbr> spectrometer on it.</p>
+</div></div></section>
+<section class="reader-step" id="mineral-spectra-ml-classifier" data-words="328" aria-label="Mineral Spectra ML Classifier"><div class="reader-step__card"><h2 class="reader-step__title">2. Mineral Spectra <abbr title="Machine learning">ML</abbr> Classifier</h2><div class="markdown-body"><p>Among other tasks, Igor manages a fluctuating group of interns that research and develop mineral/element recognition tools for the field trips. I arrived in July and the annual Pangaea tour was going to take place in September, when they would visit Lanzarote. My immediate goal was to design and train an <abbr title="Machine learning">ML</abbr> classifier that would be executed on a device called <abbr title="Electronic field-book">EFB</abbr> when an astronaut picked up a rock and used the handheld <abbr title="Visible and near-infrared portion of the electromagnetic spectrum">VNIR</abbr> spectrometer on it.</p>
 <img src="https://m.media-amazon.com/images/I/5157F1MUymL.jpg" alt="VNIR spectrometer's example output. Source@amazon.com" style="zoom: 25%;" />
 <p>Quite a few interns had attacked the same problem before. Models were built and specialized for the equipment at hand (spectrometer quality, spectral bands, measurement type), collected data and geological region of interest. Talking about the specific architecture I ended up going for is off-reach, but the type was a 2D-<abbr title="Convolutional neural network">CNN</abbr>. After many hours tweaking the architecture,  hyperparameters tuning, data pre-processing (including manually removing outliers for 5000 spectra in about 60 classes...), validation... the result was an adequately sized model that was, in their own words, &quot;the best one to date&quot;!</p>
 <img src="../../content/blog/assets/esa-internship-classImbalance.jpg" alt="One of the main challenges: class imbalance. Every column represents #samples per class." style="zoom: 50%;" />
@@ -87,8 +88,8 @@
 <li>And <strong>performed well in the real world</strong></li>
 </ul>
 <p>I wouldn't attribute the success to any part alone, though for sure the most painful one was removing outliers. The data was shaped in a way that made very difficult either ignoring them or automatically detecting them, due to their high proportion, high number of classes... So I decided to brute-force it, manually learning how the spectra of a certain class looked, aided by class average / median / percentile plots. This work is very specific for the spectrometer's spectral range so the outliers will need to be re-evaluated once they change it.</p>
-<h2>Data Portal Proof of Concept</h2>
-<p>After the mission in September, I could choose the next topic I would work on for the remaining half of the internship. Of the several I was given, I got curious about the idea of developing a Data Portal <abbr title="Proof of concept">PoC</abbr> for the team:</p>
+</div></div></section>
+<section class="reader-step" id="data-portal-proof-of-concept" data-words="333" aria-label="Data Portal Proof of Concept"><div class="reader-step__card"><h2 class="reader-step__title">3. Data Portal Proof of Concept</h2><div class="markdown-body"><p>After the mission in September, I could choose the next topic I would work on for the remaining half of the internship. Of the several I was given, I got curious about the idea of developing a Data Portal <abbr title="Proof of concept">PoC</abbr> for the team:</p>
 <ul>
 <li>Our data repository lacked spectra on many minerals and elements. This would give geologists outside <abbr title="European Space Agency">ESA</abbr> an easier way to donate their data and help us fill those gaps.</li>
 <li>As per <abbr title="European Space Agency">ESA</abbr> policy, it wasn't possible to share field trip spectra, models and other proprietary information, except data obtained externally. The platform could additionally bridge different data collections.</li>
@@ -106,25 +107,23 @@
 <li>Time constraint: concept design, preliminary requirements definition, a proof of concept and tying everything up for next interns or future progress, in 3 months.</li>
 </ul>
 <p>In the end, the idea was brought to life and presented with very positive reception. However, the interns profile not focusing on web development coupled with the ephemeral nature of the internships themselves means any meaningful progress on the idea will take at least a year for it to even begin. Time will tell, but certainly I am very satisfied with both ends of my work there.</p>
-<h2>Human Aspect</h2>
-<p>In the personal domain, I grew substantially during my stay in Cologne. More than a year has passed since I left, and I've had time to reflect on this experience. It wasn't always perfect, but it was extraordinary to be there. It's difficult to pinpoint the exact reason, I don't know yet. What I can say though, is that I've been living out of my home since I was 17, in different cities and countries, and only after this experience and some time to process it, I'm ready to face whatever is in front of me. It wasn't me just feeling well; I have very fond memories of my time in high school in Lanzarote, and during the first years of my bachelors in Madrid; it was also feeling the world was smaller. I guess that's how I can describe it now.</p>
+</div></div></section>
+<section class="reader-step" id="human-aspect" data-words="327" aria-label="Human Aspect"><div class="reader-step__card"><h2 class="reader-step__title">4. Human Aspect</h2><div class="markdown-body"><p>In the personal domain, I grew substantially during my stay in Cologne. More than a year has passed since I left, and I've had time to reflect on this experience. It wasn't always perfect, but it was extraordinary to be there. It's difficult to pinpoint the exact reason, I don't know yet. What I can say though, is that I've been living out of my home since I was 17, in different cities and countries, and only after this experience and some time to process it, I'm ready to face whatever is in front of me. It wasn't me just feeling well; I have very fond memories of my time in high school in Lanzarote, and during the first years of my bachelors in Madrid; it was also feeling the world was smaller. I guess that's how I can describe it now.</p>
 <p>With respect to my most immediate colleagues, they received me well when I first arrived, but with the exception of Verena (<abbr title="Young graduate trainee">YGT</abbr>), all of them were leaving less than 2 months into my own stay, and the team was fairly small. After this I suddenly became the <em>veteran</em> (😎) and new interns swelled up our ranks. I tried my best to help them throughout, and soon I found them making things better for me in different ways. Each and every one of them were so funny and unique. The atmosphere was really good and I'll probably chase that kind of work relationship forever. All of them were great people, I can attest for Igor being good at finding character and integrity.</p>
 <p>There's more to it than this, but it's not right for this post.</p>
 <p>Working for <abbr title="European Space Agency">ESA</abbr> was incredible and I'd love to repeat it. Aside from internships it could be also interesting for the young reader to check post-graduate programs such as the <a href="https://www.esa.int/About_Us/Careers_at_ESA/Graduates_ESA_Graduate_Trainees">EGT (used to be <abbr title="Young graduate trainee">YGT</abbr>)</a> or the lesser known <a href="https://www.esa.int/About_Us/Careers_at_ESA/Junior_Professional_Programme">JPP</a>. Thank you for reading!</p>
 <img src="https://www.esa.int/var/esa/storage/images/esa_multimedia/images/2022/01/esa_graduate_trainee_programme/23903523-3-eng-GB/ESA_Graduate_Trainee_Programme_article.png" alt="EGT 2025 call. Source@esa.int"  />
-</div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Personal</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 4</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -138,5 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

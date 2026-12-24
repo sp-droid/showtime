@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>DBI - Discrete Bilinear Interpolation | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page ">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="3" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="DBI - Discrete Bilinear Interpolation">DBI - Discrete Bilinear Interpolation</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,33 +50,31 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">3 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Algorithms</p>
-                <h1>DBI - Discrete Bilinear Interpolation</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2025-02-24">February 24th, 2025</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>3 min read</span>
-                </div>
-            </header>
-
-            <article class="blog-post-article" aria-label="DBI - Discrete Bilinear Interpolation">
-
-                <div class="markdown-body" id="HTMLpost"><p>A description of a pixel sampling algorithm I started using for a long term project of mine.</p>
-<h2>Motivation</h2>
-<p>This long term project involves rendering a map of the world among other challenges. Going at it I quickly found out how even 16K images were not enough when zooming in at otherwise (in other similar projects) reasonable levels, for example:</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#motivation">Motivation</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#discrete-bilinear-interpolation">Discrete bilinear interpolation</a><ul class="reader-menu__sub"><li><a href="#the-algorithm">The algorithm</a></li></ul></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="17" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Algorithms</p><h1>DBI - Discrete Bilinear Interpolation</h1><div class="reader-meta"><time datetime="2025-02-24">February 24th, 2025</time><span>3 min read</span></div></header><div class="markdown-body"><p>A description of a pixel sampling algorithm I started using for a long term project of mine.</p>
+</div></div></section>
+<section class="reader-step" id="motivation" data-words="359" aria-label="Motivation"><div class="reader-step__card"><h2 class="reader-step__title">2. Motivation</h2><div class="markdown-body"><p>This long term project involves rendering a map of the world among other challenges. Going at it I quickly found out how even 16K images were not enough when zooming in at otherwise (in other similar projects) reasonable levels, for example:</p>
 <p><img src="../../content/blog/assets/dbi-gibraltarStrait.png" alt="Extract of the Strait of Gibraltar area."></p>
 <p>If, when zooming in enough, we use a Nearest Neighbors filter on the fragment shader, each pixel on the screen will adopt the color of the nearest square and produce a pixelated look. It is possible to mitigate this problem in at least two main ways:</p>
 <ul>
@@ -89,13 +90,13 @@
 <p>Noise works quite well alone, but combining it with bilinear interpolation doesn't:</p>
 <p><img src="../../content/blog/assets/dbi-noiseBilinear.png" alt="Noise with bilinear filter at x64 detail."></p>
 <p>Bilinear interpolation performs well in a regular texture, but not for one with discrete values. For example, instead of terrain let's imagine we have a province map with 4 thousand territories, each one represented by a unique integer. Other instances of similar behaviors could be ownership and terrain type maps, anything that represents discrete values instead of continuous colors. In this case, if we were to use bilinear interpolation and there was a spot surrounded by, let's say, province IDs 200, 1, 1 and 1, the bilinear average could be any float between 200 and 1. Rounding doesn't solve the issue, because the result should be either 1 or 200, not any province with an ID in between. This works only with binary states like sea/land.</p>
-<h2>Discrete bilinear interpolation</h2>
-<p>The following is my approach to tackle the problem, with good results:</p>
+</div></div></section>
+<section class="reader-step" id="discrete-bilinear-interpolation" data-words="203" aria-label="Discrete bilinear interpolation"><div class="reader-step__card"><h2 class="reader-step__title">3. Discrete bilinear interpolation</h2><div class="markdown-body"><p>The following is my approach to tackle the problem, with good results:</p>
 <p><img src="../../content/blog/assets/dbi-dbi.png" alt="DBI (L) and DBI with noise at x64 detail (R)"></p>
 <p>The effect of <abbr title="Discrete Bilinear Interpolation">DBI</abbr> or a binary clamped bilinear interpolation on high detail is the appearance of diagonals and rounded edges which improve the natural look considerably. A square turns into a circle, a serrated line turns into a clean diagonal. It's too straight though, so we employ noise to arrive to a good final result. It can also be observed how noise with nearest neighbors still retained some of the blocky aspect on large features, but not here.</p>
-<h3>The algorithm</h3>
+<h3 id="the-algorithm" tabindex="-1">The algorithm</h3>
 <p>Let's imagine a screen pixel in the original coordinates of the image like in the 2<sup>nd</sup> figure:</p>
-<pre><code class="language-vhdl"><span class="hljs-keyword">procedure</span> DBI
+<div class="reader-code"><div class="reader-code__bar"><span>VHDL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-vhdl"><span class="hljs-keyword">procedure</span> DBI
     left, right, top, bottom values are sampled (A, B, C, D)
     color = [A,B,C,D]
     score[<span class="hljs-number">0</span>] = (Ax-Px)(Ay-Py), score[<span class="hljs-number">1</span>] = (Bx...)
@@ -110,20 +111,19 @@
     chosenColor = color[argmax(cumulativeScores)]
 <span class="hljs-keyword">end</span> <span class="hljs-keyword">procedure</span>
 </code></pre>
-<p>The formula is fundamentally the same as in bilinear interpolation, but it can't be done in a few operations if the end color has to be discrete and the inputs are non-continuous.</p>
 </div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Algorithms</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+<p>The formula is fundamentally the same as in bilinear interpolation, but it can't be done in a few operations if the end color has to be discrete and the inputs are non-continuous.</p>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 3</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -137,5 +137,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

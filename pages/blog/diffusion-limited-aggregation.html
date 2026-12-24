@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>(GPU) DLA - Diffused Limited Aggregation | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page ">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="2" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="(GPU) DLA - Diffused Limited Aggregation">(GPU) DLA - Diffused Limited Aggregation</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,39 +50,37 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">2 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Algorithms</p>
-                <h1>(GPU) DLA - Diffused Limited Aggregation</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2025-03-17">March 17th, 2025</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>2 min read</span>
-                </div>
-            </header>
-
-            <article class="blog-post-article" aria-label="(GPU) DLA - Diffused Limited Aggregation">
-
-                <div class="markdown-body" id="HTMLpost"><p class="blog-post-cta"><a class="blog-post-cta__button" href="../../content/projects/GPUdla/index.html"><i class="fa-solid fa-play" aria-hidden="true"></i>Try it yourself<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#adapted-algorithm">Adapted algorithm</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="154" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Algorithms</p><h1>(GPU) DLA - Diffused Limited Aggregation</h1><div class="reader-meta"><time datetime="2025-03-17">March 17th, 2025</time><span>2 min read</span></div></header><div class="markdown-body"><p class="blog-post-cta"><a class="blog-post-cta__button" href="../../content/projects/GPUdla/index.html"><i class="fa-solid fa-play" aria-hidden="true"></i>Try it yourself<i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
 <p>An implementation of the Diffusion-Limited Aggregation algorithm using GPU compute shaders through WebGPU, in JavaScript. You can try it yourself <a href="https://caniuse.com/?search=web%20gpu">if your browser supports WebGPU</a>.</p>
 <p>Example result:</p>
 <p><img src="../../content/blog/assets/diffusion-limited-aggregation.png" alt="1000 horizontal cells and 10 seeds."></p>
 <p>The core idea is to place seeds on a space and spawn walkers that move randomly until colliding with one of them, freezing in place.  Main variants include those subdividing the space in a grid and those with a particle system.</p>
 <p>I found a particular example that for every iteration it spawned a walker, moved it randomly for a maximum number of steps and froze it if it collided. Each frozen particle has a single parent and when a collision event occurs, it updates the hit count for the collided particle and all its ancestors up until the seeds. The hit count is what's used for coloring the image.</p>
-<h2>Adapted algorithm</h2>
-<p>I decided to go for the previously mentioned algorithm because grid based DLA is easier to scale up in parallel. I changed the walkers part though, because it would cause severe thread branching as some particles would hit right away but others take much longer, with these ones dictating the pace. Instead I activate and move cells on every iteration, recording how many movements it did since inception. If a collision happens but the number of moves is below a threshold, it's deemed non valid, filtering out particles that randomly spawned too close to the frozen set. After the simulation goes on for a while I check if the number of frozen particles doesn't change in X number of iterations, and if so the threshold is halved. Smaller and smaller branches grow, eventually filling the picture completely.</p>
-<pre><code class="language-vhdl"><span class="hljs-comment">-- Algorithm concept</span>
+</div></div></section>
+<section class="reader-step" id="adapted-algorithm" data-words="190" aria-label="Adapted algorithm"><div class="reader-step__card"><h2 class="reader-step__title">2. Adapted algorithm</h2><div class="markdown-body"><p>I decided to go for the previously mentioned algorithm because grid based DLA is easier to scale up in parallel. I changed the walkers part though, because it would cause severe thread branching as some particles would hit right away but others take much longer, with these ones dictating the pace. Instead I activate and move cells on every iteration, recording how many movements it did since inception. If a collision happens but the number of moves is below a threshold, it's deemed non valid, filtering out particles that randomly spawned too close to the frozen set. After the simulation goes on for a while I check if the number of frozen particles doesn't change in X number of iterations, and if so the threshold is halved. Smaller and smaller branches grow, eventually filling the picture completely.</p>
+<div class="reader-code"><div class="reader-code__bar"><span>VHDL</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-vhdl"><span class="hljs-comment">-- Algorithm concept</span>
 <span class="hljs-keyword">procedure</span> DiffusionLimitedAggregation
     Place seed/s <span class="hljs-keyword">on</span> X*Y <span class="hljs-keyword">array</span>
     
@@ -103,18 +104,17 @@
 <span class="hljs-keyword">end</span> <span class="hljs-keyword">procedure</span>
 </code></pre>
 </div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Algorithms</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 2</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -128,5 +128,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

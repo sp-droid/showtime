@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>Markdown cheat sheet and tools explanation | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page blog-post-page--with-toc">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="13" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="Markdown cheat sheet and tools explanation">Markdown cheat sheet and tools explanation</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,36 +50,34 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">13 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Reference</p>
-                <h1>Markdown cheat sheet and tools explanation</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2024-09-07">September 7th, 2024</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>13 min read</span>
-                </div>
-            </header>
-<aside class="blog-post-sidebar"><nav class="blog-post-toc" aria-label="On this page"><p class="blog-post-toc__title">On this page</p><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Align</a></li><li><a href="#post-section-2">Equations</a></li><li><a href="#post-section-3">Headers</a><ul class="blog-post-toc__list"><li><a href="#post-section-4">h2 Heading</a><ul class="blog-post-toc__list"><li><a href="#post-section-5">h3 Heading</a><ul class="blog-post-toc__list"><li><a href="#post-section-6">h4 Heading</a></li></ul></li></ul></li></ul></li><li><a href="#post-section-7">Alt-H1</a><ul class="blog-post-toc__list"><li><a href="#post-section-8">Alt-H2</a></li></ul></li><li><a href="#post-section-9">Emphasis</a></li><li><a href="#post-section-10">Lists</a><ul class="blog-post-toc__list"><li><a href="#post-section-11">Ordered</a></li><li><a href="#post-section-12">Unordered</a></li><li><a href="#post-section-13">Task Lists</a></li></ul></li><li><a href="#post-section-14">Links</a><ul class="blog-post-toc__list"><li><a href="#post-section-15">Images</a></li><li><a href="#post-section-16">Footnotes</a></li><li><a href="#post-section-17">YouTube Videos</a></li></ul></li><li><a href="#post-section-18">Ignoring Markdown Formatting</a></li><li><a href="#post-section-19">Code and Syntax Highlighting</a><ul class="blog-post-toc__list"><li><a href="#post-section-20">C#</a></li><li><a href="#post-section-21">CSS</a></li><li><a href="#post-section-22">JS</a></li><li><a href="#post-section-23">PHP</a></li></ul></li><li><a href="#post-section-24">Tables</a></li><li><a href="#post-section-25">Blockquotes</a></li><li><a href="#post-section-26">Horizontal Rules</a></li></ul></nav></aside>
-            <article class="blog-post-article" aria-label="Markdown cheat sheet and tools explanation">
-<details class="blog-post-toc-mobile"><summary>On this page <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><nav aria-label="On this page"><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Align</a></li><li><a href="#post-section-2">Equations</a></li><li><a href="#post-section-3">Headers</a><ul class="blog-post-toc__list"><li><a href="#post-section-4">h2 Heading</a><ul class="blog-post-toc__list"><li><a href="#post-section-5">h3 Heading</a><ul class="blog-post-toc__list"><li><a href="#post-section-6">h4 Heading</a></li></ul></li></ul></li></ul></li><li><a href="#post-section-7">Alt-H1</a><ul class="blog-post-toc__list"><li><a href="#post-section-8">Alt-H2</a></li></ul></li><li><a href="#post-section-9">Emphasis</a></li><li><a href="#post-section-10">Lists</a><ul class="blog-post-toc__list"><li><a href="#post-section-11">Ordered</a></li><li><a href="#post-section-12">Unordered</a></li><li><a href="#post-section-13">Task Lists</a></li></ul></li><li><a href="#post-section-14">Links</a><ul class="blog-post-toc__list"><li><a href="#post-section-15">Images</a></li><li><a href="#post-section-16">Footnotes</a></li><li><a href="#post-section-17">YouTube Videos</a></li></ul></li><li><a href="#post-section-18">Ignoring Markdown Formatting</a></li><li><a href="#post-section-19">Code and Syntax Highlighting</a><ul class="blog-post-toc__list"><li><a href="#post-section-20">C#</a></li><li><a href="#post-section-21">CSS</a></li><li><a href="#post-section-22">JS</a></li><li><a href="#post-section-23">PHP</a></li></ul></li><li><a href="#post-section-24">Tables</a></li><li><a href="#post-section-25">Blockquotes</a></li><li><a href="#post-section-26">Horizontal Rules</a></li></ul></nav></details>
-                <div class="markdown-body" id="HTMLpost"><p>This technical post serves as first ever blog entry, cheat sheet and check for all supported markdown features I could implement.</p>
-<h4>But before, how does it work?</h4>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a><ul class="reader-menu__sub"><li><a href="#but-before-how-does-it-work">But before, how does it work?</a></li><li><a href="#q-a">Q&amp;A</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#align">Align</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#equations">Equations</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#headers">Headers</a><ul class="reader-menu__sub"><li class="is-deep"><a href="#h2-heading">h2 Heading</a></li><li class="is-deep"><a href="#h3-heading">h3 Heading</a></li><li class="is-deep"><a href="#h4-heading">h4 Heading</a></li><li><a href="#alt-h1">Alt-H1</a></li><li class="is-deep"><a href="#alt-h2">Alt-H2</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#emphasis">Emphasis</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#lists">Lists</a><ul class="reader-menu__sub"><li><a href="#ordered">Ordered</a></li><li><a href="#unordered">Unordered</a></li><li><a href="#task-lists">Task Lists</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#links">Links</a><ul class="reader-menu__sub"><li><a href="#images">Images</a></li><li><a href="#footnotes">Footnotes</a></li><li><a href="#youtube-videos">YouTube Videos</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#ignoring-markdown-formatting">Ignoring Markdown Formatting</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#code-and-syntax-highlighting">Code and Syntax Highlighting</a><ul class="reader-menu__sub"><li><a href="#c">C#</a></li><li><a href="#css">CSS</a></li><li><a href="#js">JS</a></li><li><a href="#php">PHP</a></li></ul></li><li class="reader-menu__item"><a class="reader-menu__link" href="#tables">Tables</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#blockquotes">Blockquotes</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#horizontal-rules">Horizontal Rules</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#footnotes-2">Footnotes</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="446" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Reference</p><h1>Markdown cheat sheet and tools explanation</h1><div class="reader-meta"><time datetime="2024-09-07">September 7th, 2024</time><span>13 min read</span></div></header><div class="markdown-body"><p>This technical post serves as first ever blog entry, cheat sheet and check for all supported markdown features I could implement.</p>
+<h4 id="but-before-how-does-it-work" tabindex="-1">But before, how does it work?</h4>
 <p>I write markdown files using Typora as md editor, save them on the server and log an entry with metadata (title, filename, date, tags...) on a JSON file. Before uploading I run a script that, among other things, renders the markdown text into HTML. Since I found very good packages in JS, I'm using that language on top of node.js as package manager, called through <em>subprocess</em> via the main python script.</p>
 <p>The recipes part works differently. Since I am writing in plain text with custom styling, I need to run a python script for the ingredients/nutrition calculation, and the structure between recipes is shared, I'm storing the HTML files directly.</p>
 <p>The projects part is by definition very diverse so I'm keeping it as a simple grid with links to either videos, completely different pages or nothing at all. It relies on JS to bring up the content, but I'm planning on at least statically typing the links to each project beforehand so they are visible to crawlers.</p>
-<h4>Q&amp;A</h4>
+<h4 id="q-a" tabindex="-1">Q&amp;A</h4>
 <ol>
 <li><strong>Why not render it dynamically?</strong>
 This entire site is hosted on Github Pages, so I can't dynamically render anything server-side. I considered and actually fully completed a Single Page Application, rendering everything client-side, but I found out how terrible its SEO capabilities were so I reverted to making them statically.</li>
@@ -99,20 +100,22 @@ Years ago I tried a couple editors and this was the best one. It used to be free
 <li>Interactive embedded graphs through Flourish</li>
 </ul>
 <p>From here, this entry is for <strong>my own use</strong>, as I need to have a template when writing new articles. Of course you are free to read on to see what's possible to do with MD, and everything is public so you can see how to do it.</p>
-<h1 id="post-section-1" tabindex="-1">Align</h1>
-<pre><code>Markdown doesn't natively support this feature! Available: center, left, right, justify
+</div></div></section>
+<section class="reader-step" id="align" data-words="23" aria-label="Align"><div class="reader-step__card"><h2 class="reader-step__title">2. Align</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span></span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code>Markdown doesn't natively support this feature! Available: center, left, right, justify
 Usage:
 ::: center
 Contents to align center
 :::
 </code></pre>
+</div>
 <div style="text-align:center">
 <p>Contents to align center</p>
 </div>
-<h1 id="post-section-2" tabindex="-1">Equations</h1>
-<pre><code class="language-latex">Inline:
+</div></div></section>
+<section class="reader-step" id="equations" data-words="91" aria-label="Equations"><div class="reader-step__card"><h2 class="reader-step__title">3. Equations</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>LaTeX</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-latex">Inline:
 <span class="hljs-built_in">$</span><span class="hljs-built_in">$</span><span class="hljs-keyword">\sqrt</span>{3x-1}+(1+x)<span class="hljs-built_in">^</span>2<span class="hljs-built_in">$</span><span class="hljs-built_in">$</span>
 </code></pre>
+</div>
 <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msqrt><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sqrt{3x-1}+(1+x)^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1744em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8656em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-2.8256em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
@@ -125,7 +128,7 @@ H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
 M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1744em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal">x</span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></p>
-<pre><code class="language-latex">Small block:
+<div class="reader-code"><div class="reader-code__bar"><span>LaTeX</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-latex">Small block:
 <span class="hljs-built_in">$</span><span class="hljs-built_in">$</span>
 <span class="hljs-keyword">\sqrt</span>{3x-1}+(1+x)<span class="hljs-built_in">^</span>2
 <span class="hljs-built_in">$</span><span class="hljs-built_in">$</span>
@@ -143,6 +146,7 @@ Block:
 <span class="hljs-keyword">\end</span>{array}
 <span class="hljs-built_in">$</span><span class="hljs-built_in">$</span>
 </code></pre>
+</div>
 <p>Small block:</p>
 <p class='katex-block'><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow></msqrt><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>x</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\sqrt{3x-1}+(1+x)^2
 </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.04em;vertical-align:-0.1256em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9144em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-2.8744em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
@@ -217,8 +221,8 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 -7 1c-4.667 0-9.167-1.833-13.5-5.5S337 184 337 178c0-12.667 15.667-32.333 47-59
 H213l-171-1c-8.667-6-13-12.333-13-19 0-4.667 4.333-11.333 13-20h359
 c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></span></span></span><span style="top:-1.5854em;"><span class="pstrut" style="height:3.0724em;"></span><span class="mord"><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.8469em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span><span class="arraycolsep" style="width:0.5em;"></span><span class="col-align-c"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:2.3469em;"><span style="top:-4.3469em;"><span class="pstrut" style="height:3.0724em;"></span><span class="mord"><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">4</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord mathnormal">ρ</span></span></span></span></span></span></span><span class="arraycolsep" style="width:0.5em;"></span></span></span></span></span></span></span></p>
-<h1 id="post-section-3" tabindex="-1">Headers</h1>
-<pre><code class="language-markdown">Not showing h1 because it&#x27;s of the same size as the header of every section so far.
+</div></div></section>
+<section class="reader-step" id="headers" data-words="95" aria-label="Headers"><div class="reader-step__card"><h2 class="reader-step__title">4. Headers</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">Not showing h1 because it&#x27;s of the same size as the header of every section so far.
 <span class="hljs-section">## h2 Heading</span>
 <span class="hljs-section">### h3 Heading</span>
 <span class="hljs-section">#### h4 Heading</span>
@@ -233,18 +237,18 @@ Alternatively, for H1 and H2, an underline-ish style:
 <span class="hljs-section">Alt-H2
 ------</span>
 </code></pre>
-<h2 id="post-section-4" tabindex="-1">h2 Heading</h2>
-<h3 id="post-section-5" tabindex="-1">h3 Heading</h3>
-<h4 id="post-section-6" tabindex="-1">h4 Heading</h4>
-<h5>h5 Heading</h5>
-<h6>h6 Heading</h6>
+</div>
+<h2 id="h2-heading" tabindex="-1">h2 Heading</h2>
+<h3 id="h3-heading" tabindex="-1">h3 Heading</h3>
+<h4 id="h4-heading" tabindex="-1">h4 Heading</h4>
+<h5 id="h5-heading" tabindex="-1">h5 Heading</h5>
+<h6 id="h6-heading" tabindex="-1">h6 Heading</h6>
 <p>Alternatively, for H1 and H2, an underline-ish style:</p>
-<h1 id="post-section-7" tabindex="-1">Alt-H1</h1>
-<h2 id="post-section-8" tabindex="-1">Alt-H2</h2>
+<h1 id="alt-h1" tabindex="-1">Alt-H1</h1>
+<h2 id="alt-h2" tabindex="-1">Alt-H2</h2>
 <p>My philosophy for headers is, h1 for chapters, h2 for sections (unless there are no chapters), h3 for subsections and I wouldn't use the other 3 with any organizational idea behind.</p>
-<hr>
-<h1 id="post-section-9" tabindex="-1">Emphasis</h1>
-<pre><code class="language-markdown">Emphasis, aka italics, with <span class="hljs-emphasis">*asterisks*</span> or <span class="hljs-emphasis">_underscores_</span>.
+</div></div></section>
+<section class="reader-step" id="emphasis" data-words="88" aria-label="Emphasis"><div class="reader-step__card"><h2 class="reader-step__title">5. Emphasis</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">Emphasis, aka italics, with <span class="hljs-emphasis">*asterisks*</span> or <span class="hljs-emphasis">_underscores_</span>.
 
 Strong emphasis, aka bold, with <span class="hljs-strong">**asterisks**</span> or <span class="hljs-strong">__underscores__</span>.
 
@@ -262,6 +266,7 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 
 ~~Strikethrough~~
 </code></pre>
+</div>
 <p>Emphasis, aka italics, with <em>asterisks</em> or <em>underscores</em>.</p>
 <p>Strong emphasis, aka bold, with <strong>asterisks</strong> or <strong>underscores</strong>.</p>
 <p>Combined emphasis with <strong>asterisks and <em>underscores</em></strong>.</p>
@@ -271,10 +276,9 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <p><em>This is italic text</em></p>
 <p><em>This is italic text</em></p>
 <p><s>Strikethrough</s></p>
-<hr>
-<h1 id="post-section-10" tabindex="-1">Lists</h1>
-<h2 id="post-section-11" tabindex="-1">Ordered</h2>
-<pre><code class="language-markdown"><span class="hljs-bullet">1.</span> First ordered list item
+</div></div></section>
+<section class="reader-step" id="lists" data-words="453" aria-label="Lists"><div class="reader-step__card"><h2 class="reader-step__title">6. Lists</h2><div class="markdown-body"><h2 id="ordered" tabindex="-1">Ordered</h2>
+<div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown"><span class="hljs-bullet">1.</span> First ordered list item
 <span class="hljs-bullet">2.</span> Another item
 ⋅⋅* Unordered sub-list.
 <span class="hljs-bullet">1.</span> Actual numbers don&#x27;t matter, just that it&#x27;s a number
@@ -297,6 +301,7 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <span class="hljs-bullet">    *</span> Mention all the members of my team
 <span class="hljs-bullet">        *</span> Ask for feedback
 </code></pre>
+</div>
 <ol>
 <li>First ordered list item</li>
 <li>Another item
@@ -309,8 +314,8 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <p>⋅⋅⋅To have a line break without a paragraph, you will need to use two trailing spaces.⋅⋅
 ⋅⋅⋅Note that this line is separate, but within the same paragraph.⋅⋅
 ⋅⋅⋅(This is contrary to the typical GFM line break behaviour, where trailing spaces are not required.)</p>
-<h2 id="post-section-12" tabindex="-1">Unordered</h2>
-<pre><code class="language-markdown"><span class="hljs-bullet">*</span> Unordered list can use asterisks
+<h2 id="unordered" tabindex="-1">Unordered</h2>
+<div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown"><span class="hljs-bullet">*</span> Unordered list can use asterisks
 <span class="hljs-bullet">-</span> Or minuses
 <span class="hljs-bullet">+</span> Or pluses
 
@@ -322,6 +327,7 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <span class="hljs-bullet">    -</span> Nulla volutpat aliquam velit
 <span class="hljs-bullet">+</span> Very easy!
 </code></pre>
+</div>
 <ul>
 <li>Unordered list can use asterisks</li>
 </ul>
@@ -355,8 +361,8 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <p>Very easy!</p>
 </li>
 </ul>
-<h2 id="post-section-13" tabindex="-1">Task Lists</h2>
-<pre><code class="language-markdown"><span class="hljs-bullet">-</span> [x] Finish my changes
+<h2 id="task-lists" tabindex="-1">Task Lists</h2>
+<div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown"><span class="hljs-bullet">-</span> [x] Finish my changes
 <span class="hljs-bullet">-</span> [ ] Push my commits to GitHub
 <span class="hljs-bullet">-</span> [ ] Open a pull request
 <span class="hljs-bullet">-</span> [<span class="hljs-string">x</span>] @mentions, #refs, [<span class="hljs-string">links</span>](<span class="hljs-link"></span>), <span class="hljs-strong">**formatting**</span>, and <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">del</span>&gt;</span></span>tags<span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">del</span>&gt;</span></span> supported
@@ -364,6 +370,7 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <span class="hljs-bullet">-</span> [x] this is a complete item
 <span class="hljs-bullet">-</span> [ ] this is an incomplete item
 </code></pre>
+</div>
 <ul class="contains-task-list">
 <li class="task-list-item"><input class="task-list-item-checkbox" checked="" disabled="" type="checkbox"> Finish my changes</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> Push my commits to GitHub</li>
@@ -373,9 +380,8 @@ Strikethrough uses two tildes. ~~Scratch this.~~
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> this is a complete item</li>
 <li class="task-list-item"><input class="task-list-item-checkbox" disabled="" type="checkbox"> this is an incomplete item</li>
 </ul>
-<hr>
-<h1 id="post-section-14" tabindex="-1">Links</h1>
-<pre><code class="language-markdown">[<span class="hljs-string">I&#x27;m an inline-style link</span>](<span class="hljs-link">https://www.google.com</span>)
+</div></div></section>
+<section class="reader-step" id="links" data-words="324" aria-label="Links"><div class="reader-step__card"><h2 class="reader-step__title">7. Links</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">[<span class="hljs-string">I&#x27;m an inline-style link</span>](<span class="hljs-link">https://www.google.com</span>)
 
 [<span class="hljs-string">I&#x27;m an inline-style link with title</span>](<span class="hljs-link">https://www.google.com &quot;Google&#x27;s Homepage&quot;</span>)
 
@@ -397,6 +403,7 @@ Some text to show that the reference links can follow later.
 [<span class="hljs-symbol">1</span>]: <span class="hljs-link">http://slashdot.org</span>
 [<span class="hljs-symbol">link text itself</span>]: <span class="hljs-link">http://www.reddit.com</span>
 </code></pre>
+</div>
 <p><a href="https://www.google.com">I'm an inline-style link</a></p>
 <p><a href="https://www.google.com" title="Google's Homepage">I'm an inline-style link with title</a></p>
 <p><a href="https://www.mozilla.org">I'm a reference-style link</a></p>
@@ -408,8 +415,8 @@ http://www.example.com or <a href="http://www.example.com">http://www.example.co
 example.com (but not on Github, for example).</p>
 <p>Some text to show that the reference links can follow later.</p>
 <hr>
-<h2 id="post-section-15" tabindex="-1">Images</h2>
-<pre><code class="language-markdown">Here&#x27;s our logo (hover to see the title text):
+<h2 id="images" tabindex="-1">Images</h2>
+<div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">Here&#x27;s our logo (hover to see the title text):
 
 Inline-style:
 ![<span class="hljs-string">INLINE</span>](<span class="hljs-link">https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png &quot;Logo Title Text 1&quot;</span>)
@@ -430,6 +437,7 @@ With a reference later in the document defining the URL location:
 
 [<span class="hljs-symbol">id</span>]: <span class="hljs-link">https://octodex.github.com/images/dojocat.jpg  &quot;The Dojocat&quot;</span>
 </code></pre>
+</div>
 <p>Here's our logo (hover to see the title text):</p>
 <p>Inline-style:
 <img src="https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png" alt="INLINE" title="Logo Title Text 1"></p>
@@ -441,9 +449,9 @@ With a reference later in the document defining the URL location:
 <p><img src="https://octodex.github.com/images/dojocat.jpg" alt="Figure text" title="The Dojocat"></p>
 <p>With a reference later in the document defining the URL location:</p>
 <hr>
-<h2 id="post-section-16" tabindex="-1">Footnotes</h2>
+<h2 id="footnotes" tabindex="-1">Footnotes</h2>
 <p>Footnote <a href="https://github.com/markdown-it/markdown-it-footnote">documentation</a></p>
-<pre><code class="language-markdown">Footnote 1 link[^first].
+<div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">Footnote 1 link[^first].
 
 Footnote 2 link[^second].
 
@@ -457,27 +465,29 @@ Duplicated footnote reference[^second].
 </span>
 [<span class="hljs-symbol">^second</span>]: <span class="hljs-link">Footnote text.</span>
 </code></pre>
+</div>
 <p>Footnote 1 link<sup class="footnote-ref"><a href="#fn1" id="fnref1">[1]</a></sup>.</p>
 <p>Footnote 2 link<sup class="footnote-ref"><a href="#fn2" id="fnref2">[2]</a></sup>.</p>
 <p>Inline footnote<sup class="footnote-ref"><a href="#fn3" id="fnref3">[3]</a></sup> definition.</p>
 <p>Duplicated footnote reference<sup class="footnote-ref"><a href="#fn2" id="fnref2:1">[2:1]</a></sup>.</p>
-<h2 id="post-section-17" tabindex="-1">YouTube Videos</h2>
-<pre><code class="language-markdown"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;640&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;360&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://www.youtube.com/embed/WO2b03Zdu4Q&quot;</span> <span class="hljs-attr">allowfullscreen</span>&gt;</span></span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span></span>
+<h2 id="youtube-videos" tabindex="-1">YouTube Videos</h2>
+<div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown"><span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;640&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;360&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://www.youtube.com/embed/WO2b03Zdu4Q&quot;</span> <span class="hljs-attr">allowfullscreen</span>&gt;</span></span><span class="language-xml"><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span></span>
 </code></pre>
-<iframe width="640" height="360" src="https://www.youtube.com/embed/WO2b03Zdu4Q" allowfullscreen></iframe>
-<hr>
-<h1 id="post-section-18" tabindex="-1">Ignoring Markdown Formatting</h1>
-<p>You can force the interpreter to ignore or escape Markdown formatting by using \ before the Markdown character.</p>
-<pre><code>Let's rename \*our-new-project\* to \*our-old-project\*.
+</div>
+<iframe loading="lazy" width="640" height="360" src="https://www.youtube.com/embed/WO2b03Zdu4Q" allowfullscreen></iframe>
+</div></div></section>
+<section class="reader-step" id="ignoring-markdown-formatting" data-words="28" aria-label="Ignoring Markdown Formatting"><div class="reader-step__card"><h2 class="reader-step__title">8. Ignoring Markdown Formatting</h2><div class="markdown-body"><p>You can force the interpreter to ignore or escape Markdown formatting by using \ before the Markdown character.</p>
+<div class="reader-code"><div class="reader-code__bar"><span></span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code>Let's rename \*our-new-project\* to \*our-old-project\*.
 </code></pre>
+</div>
 <p>Let's rename *our-new-project* to *our-old-project*.</p>
-<hr>
-<h1 id="post-section-19" tabindex="-1">Code and Syntax Highlighting</h1>
-<pre><code>Inline `code` has `back-ticks around` it.
+</div></div></section>
+<section class="reader-step" id="code-and-syntax-highlighting" data-words="251" aria-label="Code and Syntax Highlighting"><div class="reader-step__card"><h2 class="reader-step__title">9. Code and Syntax Highlighting</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span></span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code>Inline `code` has `back-ticks around` it.
 </code></pre>
+</div>
 <p>Inline <code>code</code> has <code>back-ticks around</code> it.</p>
-<h4 id="post-section-20" tabindex="-1">C#</h4>
-<pre><code class="language-c#"><span class="hljs-keyword">using</span> System.IO.Compression;
+<h4 id="c" tabindex="-1">C#</h4>
+<div class="reader-code"><div class="reader-code__bar"><span>c#</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-c#"><span class="hljs-keyword">using</span> System.IO.Compression;
 
 <span class="hljs-meta">#<span class="hljs-keyword">pragma</span> <span class="hljs-keyword">warning</span> disable 414, 3021</span>
 
@@ -488,14 +498,15 @@ Duplicated footnote reference[^second].
     {
         <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-title">List</span>&lt;<span class="hljs-title">int</span>&gt; <span class="hljs-title">JustDoIt</span>(<span class="hljs-params"><span class="hljs-built_in">int</span> count</span>)</span>
         {
-            Console.WriteLine(<span class="hljs-string">{{content}}quot;Hello <span class="hljs-subst">{Name}</span>!&quot;</span>);
+            Console.WriteLine(<span class="hljs-string">$&quot;Hello <span class="hljs-subst">{Name}</span>!&quot;</span>);
             <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> List&lt;<span class="hljs-built_in">int</span>&gt;(<span class="hljs-keyword">new</span> <span class="hljs-built_in">int</span>[] { <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span> })
         }
     }
 }
 </code></pre>
-<h4 id="post-section-21" tabindex="-1">CSS</h4>
-<pre><code class="language-css"><span class="hljs-keyword">@font-face</span> {
+</div>
+<h4 id="css" tabindex="-1">CSS</h4>
+<div class="reader-code"><div class="reader-code__bar"><span>CSS</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-css"><span class="hljs-keyword">@font-face</span> {
   <span class="hljs-attribute">font-family</span>: Chunkfive; <span class="hljs-attribute">src</span>: <span class="hljs-built_in">url</span>(<span class="hljs-string">&#x27;Chunkfive.otf&#x27;</span>);
 }
 
@@ -511,8 +522,9 @@ Duplicated footnote reference[^second].
   }
 }
 </code></pre>
-<h4 id="post-section-22" tabindex="-1">JS</h4>
-<pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">$initHighlight</span>(<span class="hljs-params">block, cls</span>) {
+</div>
+<h4 id="js" tabindex="-1">JS</h4>
+<div class="reader-code"><div class="reader-code__bar"><span>JavaScript</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">$initHighlight</span>(<span class="hljs-params">block, cls</span>) {
   <span class="hljs-keyword">try</span> {
     <span class="hljs-keyword">if</span> (cls.<span class="hljs-title function_">search</span>(<span class="hljs-regexp">/\bno\-highlight\b/</span>) != -<span class="hljs-number">1</span>)
       <span class="hljs-keyword">return</span> <span class="hljs-title function_">process</span>(block, <span class="hljs-literal">true</span>, <span class="hljs-number">0x0F</span>) +
@@ -528,8 +540,9 @@ Duplicated footnote reference[^second].
 
 <span class="hljs-keyword">export</span>  $initHighlight;
 </code></pre>
-<h4 id="post-section-23" tabindex="-1">PHP</h4>
-<pre><code class="language-php"><span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;Zend/Uri/Http.php&#x27;</span>;
+</div>
+<h4 id="php" tabindex="-1">PHP</h4>
+<div class="reader-code"><div class="reader-code__bar"><span>PHP</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-php"><span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;Zend/Uri/Http.php&#x27;</span>;
 
 <span class="hljs-keyword">namespace</span> <span class="hljs-title class_">Location</span>\<span class="hljs-title class_">Web</span>;
 
@@ -582,9 +595,9 @@ datahere
 datahere */
 datahere
 </code></pre>
-<hr>
-<h1 id="post-section-24" tabindex="-1">Tables</h1>
-<pre><code class="language-markdown">Colons can be used to align columns.
+</div>
+</div></div></section>
+<section class="reader-step" id="tables" data-words="512" aria-label="Tables"><div class="reader-step__card"><h2 class="reader-step__title">10. Tables</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">Colons can be used to align columns.
 
 | Tables        | Are           | Cool  |
 | ------------- |:-------------:| -----:|
@@ -640,6 +653,7 @@ Markdown | Less | Pretty
 | Backtick | `         |
 | Pipe     | \|        |
 </code></pre>
+</div>
 <p>Colons can be used to align columns.</p>
 <table>
 <thead>
@@ -838,9 +852,8 @@ raw Markdown line up prettily. You can also use inline Markdown.</p>
 </tr>
 </tbody>
 </table>
-<hr>
-<h1 id="post-section-25" tabindex="-1">Blockquotes</h1>
-<pre><code class="language-markdown"><span class="hljs-quote">&gt; Blockquotes are very handy in email to emulate reply text.</span>
+</div></div></section>
+<section class="reader-step" id="blockquotes" data-words="168" aria-label="Blockquotes"><div class="reader-step__card"><h2 class="reader-step__title">11. Blockquotes</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown"><span class="hljs-quote">&gt; Blockquotes are very handy in email to emulate reply text.</span>
 <span class="hljs-quote">&gt; This line is part of the same quote.</span>
 
 Quote break.
@@ -851,6 +864,7 @@ Quote break.
 &gt;&gt; ...by using additional greater-than signs right next to each other...
 <span class="hljs-quote">&gt; &gt; &gt; ...or with spaces between arrows.</span>
 </code></pre>
+</div>
 <blockquote>
 <p>Blockquotes are very handy in email to emulate reply text.
 This line is part of the same quote.</p>
@@ -868,9 +882,8 @@ This line is part of the same quote.</p>
 </blockquote>
 </blockquote>
 </blockquote>
-<hr>
-<h1 id="post-section-26" tabindex="-1">Horizontal Rules</h1>
-<pre><code class="language-markdown">Three or more...
+</div></div></section>
+<section class="reader-step" id="horizontal-rules" data-words="15" aria-label="Horizontal Rules"><div class="reader-step__card"><h2 class="reader-step__title">12. Horizontal Rules</h2><div class="markdown-body"><div class="reader-code"><div class="reader-code__bar"><span>Markdown</span><span class="reader-code__actions"><span class="reader-code__status" role="status"></span><button class="reader-code__theme" type="button" title="Switch code between dark and light" aria-label="Switch code between dark and light"><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i></button><button class="reader-code__copy" type="button" title="Copy code" aria-label="Copy code"><i class="fa-regular fa-copy" aria-hidden="true"></i></button></span></div><pre><code class="language-markdown">Three or more...
 
 ---
 
@@ -884,6 +897,7 @@ ___
 
 Underscores
 </span></code></pre>
+</div>
 <p>Three or more...</p>
 <hr>
 <p>Hyphens</p>
@@ -891,7 +905,8 @@ Underscores
 <p>Asterisks</p>
 <hr>
 <p>Underscores</p>
-<hr class="footnotes-sep">
+</div></div></section>
+<section class="reader-step" id="footnotes-2" data-words="13" aria-label="Footnotes"><div class="reader-step__card"><h2 class="reader-step__title">13. Footnotes</h2><div class="markdown-body"><hr class="footnotes-sep">
 <section class="footnotes">
 <ol class="footnotes-list">
 <li id="fn1" class="footnote-item"><p>Footnote <strong>can have markup</strong></p>
@@ -903,19 +918,17 @@ Underscores
 </li>
 </ol>
 </section>
-</div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Reference</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 13</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -929,5 +942,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

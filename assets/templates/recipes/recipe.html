@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{lang}}" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>document.documentElement.classList.add("reader-js");</script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="{{rootFolder}}assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="{{rootFolder}}assets/libraries/fontawesome6.5.1/css/all.min.css">
-    
-    <link rel="stylesheet" href="{{rootFolder}}assets/css/style.css?v=20260928-recipe-width">
+    <link rel="stylesheet" href="{{rootFolder}}assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="{{rootFolder}}assets/css/reader.css?v=20261224">
     <script src="{{rootFolder}}assets/js/common.js?v=20260926" defer></script>
     <title>{{name}} | Recipes</title>
-	
-	{{favicon}}
+    {{alternates}}
+    {{favicon}}
     <!-- PREVISUALIZATION OPEN GRAPH -->
     <meta property="og:title" content="{{name}} | Recipes">
     <meta property="og:description" content="{{description}}">
@@ -24,95 +26,35 @@
 
 {{googleAnalytics}}
 
-<body class="recipe-detail-body">
-<div id="HTMLdata"
-section ="recipes">
-</div>
+<body class="reader-body">
+<div id="HTMLdata" section="recipes"></div>
 {{backdrop}}
-<div class="page-shell recipe-page" style="position: absolute; top: 0; left: 0; display: flex; flex-direction: column; height: 100vh; width: 100vw; overflow-x: hidden;">
-	<div id="HTMLtopbar" style="flex: 0;">{{HTMLtopbar}}</div>
-    <div class="recipe-shell" style="flex: 0; display: flex;">
-        <div class="recipe-side-scrim" style="flex: 1; background-color: rgba(18, 18, 19, 0.7);"></div>
-        <div class="recipe-content" style="flex: 1 0 1000px; background-color: rgb(18, 18, 19);">
-            <div class="recipe-hero" style="display: flex; flex-wrap: wrap; text-align: center;">
-                <div class="recipe-hero-media" style="flex: 3 0 600px">
-                    {{heroMedia}}
-                    <div class="recipeMainFlags">
-                        <div class="recipeMainFlag">
-                            <div><img src="{{rootFolder}}assets/img/icons/difficulty{{difficulty}}.png" alt="{{difficulty}} difficulty icon"></div>
-                            <strong>DIFFICULTY</strong><p>{{difficulty}}</p>
-                        </div>
-                        <div style="left: 25%;" class="recipeMainFlag">
-                            <div>{{cuisineIcon}}</div>
-                            <strong>CUISINE</strong><p>{{cuisine}}</p>
-                        </div>
-                        <div style="left: 50%;" class="recipeMainFlag">
-                            <div><img src="{{rootFolder}}assets/img/icons/prepTime.png" alt="Prep time icon"></div>
-                            <strong>PREP TIME</strong><p>{{prepTime}}</p>
-                        </div>
-                        <div style="left: 75%;" class="recipeMainFlag">
-                            <div><img src="{{rootFolder}}assets/img/icons/totalTime.png" alt="Total time icon"></div>
-                            <strong>TOTAL TIME</strong><p>{{totalTime}}</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="recipe-intro" style="flex: 1; text-align: left; margin-left: 18px; margin-top: 12px; min-width: 500px;">
-                    <a class="recipe-back-link" href="{{rootFolder}}pages/recipes.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All recipes</a>
-                    <p class="recipe-category">{{categoryIcon}} {{category}}</p>
-                    <h1>{{name}}</h1>
-                    <p class="pRich">{{description}}</p>
-                    {{originBlock}}
-                    <nav class="recipe-jump-links" aria-label="On this recipe">
-                        <a href="#ingredients">Ingredients <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                        <a href="#steps">Steps <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
-                    </nav>
-                </div>
+<div class="reader reader--recipe">
+    <div id="HTMLtopbar">{{HTMLtopbar}}</div>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="{{rootFolder}}pages/recipes.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{allRecipes}}</a>
+            {{menu}}
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="{{rootFolder}}pages/recipes.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{allRecipes}}</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> {{sections}}</button>
             </div>
-            <div class="recipe-body" style="margin-right: 40px; margin-left: 40px; font-size: larger">
-                <hr style="border-top: 1px solid rgb(143, 108, 80);"><br>
-                <h2 id="ingredients">Ingredients <span>for {{portions}} {{servingUnit}}</span></h2><br>
-                {{ingredients}}
-                <br><hr><br>
-                {{utensilsSection}}
-                <h2 id="steps">Steps</h2><br>
-                {{instructions}}
-                {{variantsSection}}
-                <hr><br>
-                <div class="recipeEndCard recipe-nutrition" style="border: 3px solid rgb(65, 63, 58); width: 400px;">
-                    <div style="background-color: rgb(57, 25, 4);">
-                        <i class="fa-stack" style="font-size: 26px; color: black;"><i class="fa-regular fa-circle fa-stack-2x"></i><strong class="fa-stack-1x" style="font-style: normal; font-size: 36px;">!</strong></i>
-                    </div>
-                    <div style="flex: 6; margin-left: 20px; margin-right: 16px; margin-top: 16px; font-weight: bolder;">
-                        <h4>NUTRITION FACTS</h4>
-                        <div style="width: 100%; text-align: right;"><button type="button" class="recipe-nutrition__toggle" title="Switch between per serving and whole recipe" style="background: none; border: none; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted;">Per serving</button></div>
-                        <div style="font-size: medium;">
-                            <hr style="border-top: 2px solid; margin: 4px;">
-                            <hr style="border-top: 2px solid; margin: 4px;">
-                            <div style="display: flex; justify-content: space-between; font-size: large;"><span>Calories</span><span>{{nutritionCalories}} kcal</span></div>
-                            <hr style="border-top: 2px solid; margin: 3px;">
-                            <div style="display: flex; justify-content: space-between;"><span>Fat</span><span>{{nutritionFat}} g</span></div>
-                            <hr style="border-top: 1px solid; margin: 3px;">
-                            <div style="display: flex; justify-content: space-between;"><span>Carbohydrates</span><span>{{nutritionCarbohydrates}} g</span></div>
-                            <hr style="border-top: 1px solid; margin: 3px;">
-                            <div style="display: flex; justify-content: space-between;"><span>&emsp; Sugar</span><span>{{nutritionSugar}} g</span></div>
-                            <hr style="border-top: 1px solid; margin: 3px;">
-                            <div style="display: flex; justify-content: space-between;"><span>Protein</span><span>{{nutritionProtein}} g</span></div>
-                            <hr style="border-top: 2px solid; margin: 3px;">
-                            <hr style="border-top: 2px solid; margin: 3px;">
-                            {{nutritionExtra}}
-                        </div>
-                        <br>
-                    </div>
-                </div>
-                <br>
-                {{tips}}
-                <br><br>
-                <div id="disqus_thread"></div>
-                <a class="recipe-bottom-link" href="{{rootFolder}}pages/recipes.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all recipes</a>
+            <div class="reader-steps">
+{{steps}}
             </div>
-        </div>
-        <div class="recipe-side-scrim" style="flex: 1; background-color: rgba(18, 18, 19, 0.7);"></div>
+            <div class="reader-controls">
+                <button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> {{back}}</button>
+                <span class="reader-position" id="reader-position">1 / {{stepCount}}</span>
+                <span>
+                    <button class="reader-button reader-button--next" id="reader-next" type="button">{{next}} <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                    <a class="reader-button" id="reader-finish" href="{{rootFolder}}pages/recipes.html" hidden>{{allRecipes}}</a>
+                </span>
+            </div>
+        </main>
     </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
     (function () {
@@ -138,22 +80,20 @@ section ="recipes">
     })();
 </script>
 <script>
-    /**
-    *  RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
-    *  LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables    */
-    /*
+    // Comments load the first time their section opens. The page URL leaves out the
+    // section hash so every section shares the recipe's existing thread.
     var disqus_config = function () {
-    this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
-    this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+        this.page.url = location.origin + location.pathname;
     };
-    */
-    (function() {
-    var d = document, s = d.createElement('script');
-    s.src = 'https://sp-droid-github-io.disqus.com/embed.js';
-    s.setAttribute('data-timestamp', +new Date());
-    (d.head || d.body).appendChild(s);
-    })();
-
+    document.addEventListener('reader:show', function load(event) {
+        if (!event.target.querySelector('#disqus_thread')) return;
+        document.removeEventListener('reader:show', load);
+        var s = document.createElement('script');
+        s.src = 'https://sp-droid-github-io.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        document.head.appendChild(s);
+    });
 </script>
+<script src="{{rootFolder}}assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

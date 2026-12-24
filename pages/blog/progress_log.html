@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>MSc thesis progress log | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page blog-post-page--with-toc">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="5" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="MSc thesis progress log">MSc thesis progress log</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,31 +50,29 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">5 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html#wip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">WIP</p>
-                <h1>MSc thesis progress log</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2025-11-21">November 21st, 2025</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>5 min read</span>
-                </div>
-            </header>
-<aside class="blog-post-sidebar"><nav class="blog-post-toc" aria-label="On this page"><p class="blog-post-toc__title">On this page</p><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Progress</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Q4 2025</a><ul class="blog-post-toc__list"><li><a href="#post-section-3">December</a></li><li><a href="#post-section-4">November</a></li><li><a href="#post-section-5">October</a></li><li><a href="#post-section-6">September</a></li></ul></li></ul></li><li><a href="#post-section-7">Meetings</a></li></ul></nav></aside>
-            <article class="blog-post-article" aria-label="MSc thesis progress log">
-<details class="blog-post-toc-mobile"><summary>On this page <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><nav aria-label="On this page"><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Progress</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Q4 2025</a><ul class="blog-post-toc__list"><li><a href="#post-section-3">December</a></li><li><a href="#post-section-4">November</a></li><li><a href="#post-section-5">October</a></li><li><a href="#post-section-6">September</a></li></ul></li></ul></li><li><a href="#post-section-7">Meetings</a></li></ul></nav></details>
-                <div class="markdown-body" id="HTMLpost"><p>Short notes:</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html#wip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><span class="reader-menu__group">Progress</span><a class="reader-menu__link" href="#q4-2025">Q4 2025</a><ul class="reader-menu__sub"><li><a href="#december">December</a></li><li><a href="#november">November</a></li><li><a href="#october">October</a></li><li><a href="#september">September</a></li></ul></li><li class="reader-menu__item is-after-group"><a class="reader-menu__link" href="#meetings">Meetings</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html#wip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="23" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">WIP</p><h1>MSc thesis progress log</h1><div class="reader-meta"><time datetime="2025-11-21">November 21st, 2025</time><span>5 min read</span></div></header><div class="markdown-body"><p>Short notes:</p>
 <ul>
 <li>try GMAT</li>
 <li>verlet integration symplectic</li>
@@ -80,9 +81,8 @@
 <p>litterature of GPU propagation</p>
 <p>focus on ephenerides kernel</p>
 <p>sharecube algorithm method for collision</p>
-<h1 id="post-section-1" tabindex="-1">Progress</h1>
-<h2 id="post-section-2" tabindex="-1">Q4 2025</h2>
-<h3 id="post-section-3" tabindex="-1">December</h3>
+</div></div></section>
+<section class="reader-step" id="q4-2025" data-words="412" aria-label="Q4 2025"><div class="reader-step__card"><p class="reader-eyebrow">Progress</p><h2 class="reader-step__title">2. Q4 2025</h2><div class="markdown-body"><h3 id="december" tabindex="-1">December</h3>
 <ul>
 <li>Literature review</li>
 <li>Types of OM problems, types of solvers</li>
@@ -91,7 +91,7 @@
 <li>My original idea was to use a vendor-agnostic platform so I thought of WebGPU and wgpu-py, but these don't work with multiple GPUs so I'll proceed with CUDA. I contemplated OpenCL but it has problems with n &gt; 8. I have an NVIDIA GPU so let's make things easier for myself.</li>
 <li>Optimised kep2car, car2kep, rotX, rotY, rotZ, kepler2BP with Numba JIT. Substituted fsolve with a jitted solve_keplerEq. Considerable speed ups. Visualisation of object break-up and 2BP propagation.</li>
 </ul>
-<h3 id="post-section-4" tabindex="-1">November</h3>
+<h3 id="november" tabindex="-1">November</h3>
 <ul>
 <li>
 <p>Reorganised thesis documents into 3 (log, literature and technical)</p>
@@ -121,11 +121,11 @@
 <p>Literature review</p>
 </li>
 </ul>
-<h3 id="post-section-5" tabindex="-1">October</h3>
+<h3 id="october" tabindex="-1">October</h3>
 <ul>
 <li>Literature review</li>
 </ul>
-<h3 id="post-section-6" tabindex="-1">September</h3>
+<h3 id="september" tabindex="-1">September</h3>
 <ul>
 <li>
 <p>Completed test with webgpu-py. I'm pretty happy that the API looks so similar in python as in JS, much easier even. No additional packages needed when working with the environment built for using fastplotlib.</p>
@@ -159,8 +159,8 @@
 <p>Added suggested literature in the proposal slide</p>
 </li>
 </ul>
-<h1 id="post-section-7" tabindex="-1">Meetings</h1>
-<blockquote>
+</div></div></section>
+<section class="reader-step" id="meetings" data-words="437" aria-label="Meetings"><div class="reader-step__card"><h2 class="reader-step__title">3. Meetings</h2><div class="markdown-body"><blockquote>
 <h4>📝 Meeting notes 23/12</h4>
 <p><strong>Title:</strong> PM
 <strong>Attendees:</strong> Prof. Camilla, Francesca and Elisa
@@ -248,19 +248,17 @@ Periodic longer one including relatore, as structured detailed progress update</
 <p>Images with source, employ British English. -&gt; Switch Typora to UK spellcheck</p>
 <p>Mentioned MATLAB but I'd rather work with Python, depends on previous work.</p>
 </blockquote>
-</div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">WIP</span>
-                    <a href="../blog.html#wip">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 3</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html#wip" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -274,5 +272,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

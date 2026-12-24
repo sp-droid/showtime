@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>MSc thesis literature summary | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page blog-post-page--with-toc">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="10" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="MSc thesis literature summary">MSc thesis literature summary</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,34 +50,31 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">10 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html#wip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">WIP</p>
-                <h1>MSc thesis literature summary</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2025-11-21">November 21st, 2025</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>10 min read</span>
-                </div>
-            </header>
-<aside class="blog-post-sidebar"><nav class="blog-post-toc" aria-label="On this page"><p class="blog-post-toc__title">On this page</p><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Propagator</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Solver</a><ul class="blog-post-toc__list"><li><a href="#post-section-3">Benchmarks</a></li><li><a href="#post-section-4">Picard-Chebyshev</a></li><li><a href="#post-section-5">GPU specific</a></li></ul></li></ul></li><li><a href="#post-section-6">GPU programming</a></li><li><a href="#post-section-7">Other</a><ul class="blog-post-toc__list"><li><a href="#post-section-8">Break-up model</a></li><li><a href="#post-section-9">Perturbation modelling</a></li><li><a href="#post-section-10">Validation</a></li></ul></li><li><a href="#post-section-11">Recommended but unused</a><ul class="blog-post-toc__list"><li><a href="#post-section-12">HEO</a></li></ul></li></ul></nav></aside>
-            <article class="blog-post-article" aria-label="MSc thesis literature summary">
-<details class="blog-post-toc-mobile"><summary>On this page <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><nav aria-label="On this page"><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Propagator</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Solver</a><ul class="blog-post-toc__list"><li><a href="#post-section-3">Benchmarks</a></li><li><a href="#post-section-4">Picard-Chebyshev</a></li><li><a href="#post-section-5">GPU specific</a></li></ul></li></ul></li><li><a href="#post-section-6">GPU programming</a></li><li><a href="#post-section-7">Other</a><ul class="blog-post-toc__list"><li><a href="#post-section-8">Break-up model</a></li><li><a href="#post-section-9">Perturbation modelling</a></li><li><a href="#post-section-10">Validation</a></li></ul></li><li><a href="#post-section-11">Recommended but unused</a><ul class="blog-post-toc__list"><li><a href="#post-section-12">HEO</a></li></ul></li></ul></nav></details>
-                <div class="markdown-body" id="HTMLpost"><p><img src="../../content/blog/assets/mind_map.drawio.svg" alt="Thesis mind map"></p>
-<h1 id="post-section-1" tabindex="-1">Propagator</h1>
-<h2 id="post-section-2" tabindex="-1">Solver</h2>
-<p>Van Der Houwen, P.J., E. Messina, and J.J.B. De Swart. “Parallel Störmer–Cowell Methods for High-Precision Orbit Computations.” <em>Applied Numerical Mathematics</em> 31, no. 3 (1999): 353–74. https://doi.org/10.1016/S0168-9274(98)00135-4.</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html#wip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><span class="reader-menu__group">Propagator</span><a class="reader-menu__link" href="#solver">Solver</a><ul class="reader-menu__sub"><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#picard-chebyshev">Picard-Chebyshev</a></li><li><a href="#gpu-specific">GPU specific</a></li></ul></li><li class="reader-menu__item is-after-group"><a class="reader-menu__link" href="#gpu-programming">GPU programming</a></li><li class="reader-menu__item"><span class="reader-menu__group">Other</span><a class="reader-menu__link" href="#break-up-model">Break-up model</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#perturbation-modelling">Perturbation modelling</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#validation">Validation</a></li><li class="reader-menu__item is-after-group"><a class="reader-menu__link" href="#recommended-but-unused">Recommended but unused</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#heo">HEO</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html#wip"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="3" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">WIP</p><h1>MSc thesis literature summary</h1><div class="reader-meta"><time datetime="2025-11-21">November 21st, 2025</time><span>10 min read</span></div></header><div class="markdown-body"><p><img src="../../content/blog/assets/mind_map.drawio.svg" alt="Thesis mind map"></p>
+</div></div></section>
+<section class="reader-step" id="solver" data-words="480" aria-label="Solver"><div class="reader-step__card"><p class="reader-eyebrow">Propagator</p><h2 class="reader-step__title">2. Solver</h2><div class="markdown-body"><p>Van Der Houwen, P.J., E. Messina, and J.J.B. De Swart. “Parallel Störmer–Cowell Methods for High-Precision Orbit Computations.” <em>Applied Numerical Mathematics</em> 31, no. 3 (1999): 353–74. https://doi.org/10.1016/S0168-9274(98)00135-4.</p>
 <ul>
 <li><strong>Many orbital mechanics problems are non-stiff, initial value problems.</strong></li>
 </ul>
@@ -82,7 +82,7 @@
 <ul>
 <li>Runge-Kutta method</li>
 </ul>
-<h3 id="post-section-3" tabindex="-1">Benchmarks</h3>
+<h3 id="benchmarks" tabindex="-1">Benchmarks</h3>
 <p>Atallah, Ahmed M., Robyn M. Woollands, Tarek A. Elgohary, and John L. Junkins. “Accuracy and Efficiency Comparison of Six Numerical Integrators for Propagating Perturbed Orbits.” <em>The Journal of the Astronautical Sciences</em> 67, no. 2 (2020): 511–38. https://doi.org/10.1007/s40295-019-00167-2.</p>
 <ul>
 <li>Benchmark of different numerical integrators, though only aimed at short term comparisons. Adaptive <strong>Picard-Chebyshev outperforms</strong> algorithms included in the comparison.</li>
@@ -91,7 +91,7 @@
 <ul>
 <li>Comparison of different solvers and their preferred case with respect to problem stiffness. <strong>The algorithms ode45 and ode113 are good for our non-stiff problem. ode45 is one step, ode113 is multistep, better for long propagations with expensive evaluation functions.</strong></li>
 </ul>
-<h3 id="post-section-4" tabindex="-1">Picard-Chebyshev</h3>
+<h3 id="picard-chebyshev" tabindex="-1">Picard-Chebyshev</h3>
 <p>Picard-Chebyshev is great for extracting computing power properly out of GPUs, due to its parallel nature, in comparison to most solvers for orbit propagation that are sequential. <strong>However</strong>, if the goal is still multi-object (in the hundreds, thousands), it stops being crucial because we can simply run each thread independently on simple sequential solvers, for each object. It's worse for collision detection too. Unless the goal changes or becomes in the future to propagate a single orbit very accurately very fast, it's not the best solution.</p>
 <p>Koblick, Darin, Mark Poole, and Praveen Shankar. “Parallel High-Precision Orbit Propagation Using the Modified Picard-Chebyshev Method.” <em>Volume 1: Advances in Aerospace Technology</em>, American Society of Mechanical Engineers, November 9, 2012, 587–605. https://doi.org/10.1115/IMECE2012-87878.</p>
 <ul>
@@ -101,7 +101,7 @@
 <ul>
 <li>Method to increase the convergence interval in PC</li>
 </ul>
-<h3 id="post-section-5" tabindex="-1">GPU specific</h3>
+<h3 id="gpu-specific" tabindex="-1">GPU specific</h3>
 <p>Masat, Alessandro, Camilla Colombo, and Arnaud Boutonnet. “GPU-Based High-Precision Orbital Propagation of Large Sets of Initial Conditions through Picard-Chebyshev Augmentation.” <em>Acta Astronautica</em> 204 (March 2023): 239–52. https://doi.org/10.1016/j.actaastro.2022.12.037.</p>
 <ul>
 <li>Highly parallel Picard–Chebyshev orbital propagator that augments the integrator to propagate <em>many initial conditions at once</em> with high accuracy, significantly improving throughput versus multi-core CPU approaches.</li>
@@ -111,15 +111,14 @@
 <li>Thesis: Long term analytical (averaged elements) propagator for GPU. Extensive guidelines for extracting performance from the GPU for these kind of problems.</li>
 <li>His short conference paper adjoined to the thesis later: Short summary on the problem specifically for the orbital debris case with thousands of fragments, includes tips on the general implementation on GPUs.</li>
 </ul>
-<h1 id="post-section-6" tabindex="-1">GPU programming</h1>
-<p>Oden, Lena. “Lessons Learned from Comparing C-CUDA and Python-Numba for GPU-Computing.” <em>2020 28th Euromicro International Conference on Parallel, Distributed and Network-Based Processing (PDP)</em>, March 2020, 216–23. https://doi.org/10.1109/PDP50117.2020.00041.</p>
+</div></div></section>
+<section class="reader-step" id="gpu-programming" data-words="144" aria-label="GPU programming"><div class="reader-step__card"><h2 class="reader-step__title">3. GPU programming</h2><div class="markdown-body"><p>Oden, Lena. “Lessons Learned from Comparing C-CUDA and Python-Numba for GPU-Computing.” <em>2020 28th Euromicro International Conference on Parallel, Distributed and Network-Based Processing (PDP)</em>, March 2020, 216–23. https://doi.org/10.1109/PDP50117.2020.00041.</p>
 <ul>
 <li>Numba CUDA is compared against C-CUDA. Numba uses NVVM JIT compiled Python-written kernels for NVIDIA GPUs which, despite the bad reputation of Python, show comparable performance to C-CUDA at least for the GPU part. There is always some slow overhead from Python's interpreter -there is a price for simplification- but the effect on total computation time depends on how little we can rely on the CPU side to solve a task. Numba CUDA can be employed in multi-GPU applications.</li>
 <li>There are some improvements that should be taken into account: defined thread ids as unsigned integers instead of signed, manually assign single precision types when needed (otherwise automatic type inference can result in problems for single precision applications)</li>
 </ul>
-<h1 id="post-section-7" tabindex="-1">Other</h1>
-<h2 id="post-section-8" tabindex="-1">Break-up model</h2>
-<p>Johnson, N. L., P. H. Krisko, J. -C. Liou, and P. D. Anz-Meador. “NASA’s New Breakup Model of Evolve 4.0.” <em>Advances in Space Research</em> 28, no. 9 (2001): 1377–84. https://doi.org/10.1016/S0273-1177(01)00423-9.</p>
+</div></div></section>
+<section class="reader-step" id="break-up-model" data-words="141" aria-label="Break-up model"><div class="reader-step__card"><p class="reader-eyebrow">Other</p><h2 class="reader-step__title">4. Break-up model</h2><div class="markdown-body"><p>Johnson, N. L., P. H. Krisko, J. -C. Liou, and P. D. Anz-Meador. “NASA’s New Breakup Model of Evolve 4.0.” <em>Advances in Space Research</em> 28, no. 9 (2001): 1377–84. https://doi.org/10.1016/S0273-1177(01)00423-9.</p>
 <ul>
 <li>NASA's new break-up model article. Comparison with the old model.</li>
 </ul>
@@ -131,8 +130,8 @@
 <ul>
 <li>Compares freely available C++, Fortran and Python implementations of NASA's break-up model, and eventually offers a validated version without errors. I used their C++ implementation for ESA for the bridge function and to double check everything.</li>
 </ul>
-<h2 id="post-section-9" tabindex="-1">Perturbation modelling</h2>
-<p>Montenbruck, O, E Gill, and Fh Lutze. “<em>Satellite Orbits: Models, Methods, and Applications</em>.” <em>Applied Mechanics Reviews</em> 55, no. 2 (2002): B27–28. https://doi.org/10.1115/1.1451162.</p>
+</div></div></section>
+<section class="reader-step" id="perturbation-modelling" data-words="160" aria-label="Perturbation modelling"><div class="reader-step__card"><p class="reader-eyebrow">Other</p><h2 class="reader-step__title">5. Perturbation modelling</h2><div class="markdown-body"><p>Montenbruck, O, E Gill, and Fh Lutze. “<em>Satellite Orbits: Models, Methods, and Applications</em>.” <em>Applied Mechanics Reviews</em> 55, no. 2 (2002): B27–28. https://doi.org/10.1115/1.1451162.</p>
 <ul>
 <li>Perturbations, Earth's geopotential, 3<sup>rd</sup> body, drag, SRP... and precision modelling ones like tides, Earth radiation pressure and relativistic effects.</li>
 <li>Short comment comparing efficiency across different types of propagators, talking about how including <strong>the computation cost of perturbations shifts the optimal solver towards higher order schemes</strong>.</li>
@@ -146,8 +145,8 @@
 <li><strong>Cartesian form of J2</strong>.</li>
 </ul>
 <p>Curtis, Howard D. <em>Orbital Mechanics for Engineering Students</em>. 1. ed., Reprinted. Elsevier Aerospace Engineering Series. Elsevier Butterworth Heinemann, 2008.</p>
-<h2 id="post-section-10" tabindex="-1">Validation</h2>
-<p>Colombo, Camilla. <em>PLANETARY ORBITAL DYNAMICS (PLANODYN) SUITE FOR LONG TERM PROPAGATION IN PERTURBED ENVIRONMENT</em>. January 1, 2016.</p>
+</div></div></section>
+<section class="reader-step" id="validation" data-words="140" aria-label="Validation"><div class="reader-step__card"><p class="reader-eyebrow">Other</p><h2 class="reader-step__title">6. Validation</h2><div class="markdown-body"><p>Colombo, Camilla. <em>PLANETARY ORBITAL DYNAMICS (PLANODYN) SUITE FOR LONG TERM PROPAGATION IN PERTURBED ENVIRONMENT</em>. January 1, 2016.</p>
 <ul>
 <li><strong>PlanODyn</strong></li>
 </ul>
@@ -159,9 +158,8 @@
 <ul>
 <li><strong>Precision Orbit Ephemerides (POE)</strong>. POE’s are available for a few satellites such as TOPEX, LAGEOS, ETALON 1 and 2, GPS, TDRSS, and a few others. You should contact the appropriate organization to determine their availability. For instance, the Center for Space Research at the University of Texas at Austin produces POE’s for TOPEX. See Appendix D for additional information</li>
 </ul>
-<hr>
-<h1 id="post-section-11" tabindex="-1">Recommended but unused</h1>
-<p>*, <strong>2</strong>. [Colombo C, Alessi EM, van der Weg W, Soldini S, Letizia F, Vetrisano M, Vasile M, Rossi A, Landgraf M. End-of-life disposal concepts for Libration Point Orbit and Highly Elliptical Orbit missions. Acta Astronautica. 2015 May 1;110:298-312.](literature/proposal papers/End-of-life disposal concepts for Libration Point Orbit and Highly Elliptical Orbit missions.pdf)</p>
+</div></div></section>
+<section class="reader-step" id="recommended-but-unused" data-words="680" aria-label="Recommended but unused"><div class="reader-step__card"><h2 class="reader-step__title">7. Recommended but unused</h2><div class="markdown-body"><p>*, <strong>2</strong>. [Colombo C, Alessi EM, van der Weg W, Soldini S, Letizia F, Vetrisano M, Vasile M, Rossi A, Landgraf M. End-of-life disposal concepts for Libration Point Orbit and Highly Elliptical Orbit missions. Acta Astronautica. 2015 May 1;110:298-312.](literature/proposal papers/End-of-life disposal concepts for Libration Point Orbit and Highly Elliptical Orbit missions.pdf)</p>
 <ul>
 <li>Focused on the analysis of possible disposal strategies for HEO but also Libration Point Orbits (LPO). Disposal strategies are not in the scope of the thesis.</li>
 </ul>
@@ -221,8 +219,8 @@
 <li>Continuum model and semi-analytical evolution of fragment cloud, for faster results.</li>
 <li>COMMENTS: Strong reference for analytical and continuum based solutions but probably not what we are looking for.</li>
 </ul>
-<h2 id="post-section-12" tabindex="-1">HEO</h2>
-<p>*, <strong>A1</strong>. [Colombo C, Alessi EM, Landgraf M. End-of life disposal of spacecraft in Highly Elliptical Orbits by means of luni-solar perturbations and Moon resonances. Earth. 2013;3(2):2-.](literature/proposal papers/End-of life disposal of spacecraft in Highly Elliptical Orbits by means of luni-solar perturbations and Moon resonances.pdf)</p>
+</div></div></section>
+<section class="reader-step" id="heo" data-words="386" aria-label="HEO"><div class="reader-step__card"><h2 class="reader-step__title">8. HEO</h2><div class="markdown-body"><p>*, <strong>A1</strong>. [Colombo C, Alessi EM, Landgraf M. End-of life disposal of spacecraft in Highly Elliptical Orbits by means of luni-solar perturbations and Moon resonances. Earth. 2013;3(2):2-.](literature/proposal papers/End-of life disposal of spacecraft in Highly Elliptical Orbits by means of luni-solar perturbations and Moon resonances.pdf)</p>
 <ul>
 <li><strong>HEO orbits are important for communications, spending most of the time at high altitudes above the radiation belts for stable observation and communications. They have a considerable risk of severe collisions and fragmentation events.</strong></li>
 <li><strong>Disposal strategies for HEO, a controlled reentry or parking in Lunar Weak Capture Orbits (WCO) both can be aided by the third body perturbations and small adjustments in the orbit.</strong></li>
@@ -252,19 +250,17 @@ h_a(e=0.5,h_p=100\,km) \approx \text{13000 km}
 <ul>
 <li>Analytical modelling of the fragment cloud evolution. Good reference for this different approach</li>
 </ul>
-</div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">WIP</span>
-                    <a href="../blog.html#wip">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 8</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html#wip" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -278,5 +274,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>

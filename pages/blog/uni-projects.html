@@ -1,18 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="reader-loading">
 <head>
     <meta charset="UTF-8">
     <meta name="darkreader-lock">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+        document.documentElement.classList.add("reader-js");
+        try { document.documentElement.dataset.codeTheme = localStorage.getItem("codeTheme") || "dark"; } catch (e) {}
+    </script>
+    <noscript><style>.reader-loading .reader-step { display: block !important; }</style></noscript>
     <link rel="stylesheet" href="../../assets/libraries/bootstrap5.0.2/bootstrap.min.css">
     <link rel="stylesheet" href="../../assets/libraries/fontawesome6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@9.12.0/styles/atom-one-dark.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.11.1/katex.min.css">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
-    <link rel="stylesheet" href="../../assets/css/style.css?v=20260928-blog-post-wide">
-    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20260928-blog-post-wide">
+    <link rel="stylesheet" href="../../assets/css/style.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/github-markdown-dark.css?v=20261224">
+    <link rel="stylesheet" href="../../assets/css/reader.css?v=20261224">
     <script src="../../assets/js/common.js?v=20260926" defer></script>
     <title>Projects during the MSc. in Space Engineering | Blog</title>
+    
     <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/favicon/favicon-16x16.png">
@@ -31,15 +37,12 @@
 
     gtag('config', 'G-5RWJF4E3GR');
 </script>
-<body>
+<body class="reader-body">
 <div id="HTMLdata" section="blog"></div>
-<div class="page-shell blog-post-page blog-post-page--with-toc">
-    <div id="HTMLtopbar"><header class="site-header">
+<div class="reader reader--blog" data-minutes="4" data-min-left="{n} min left" data-copied="Copied" data-copy-failed="Copy failed">
+    <div id="HTMLtopbar"><header class="site-header site-header--reader">
     <div class="site-header__inner">
-        <a class="site-brand" href="../../pages/about.html">Pablo Arbelo Cabrera</a>
-        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">
-            <i class="fa-solid fa-bars" aria-hidden="true"></i><span>Menu</span>
-        </button>
+        <a class="site-brand" href="#introduction" title="Projects during the MSc. in Space Engineering">Projects during the MSc. in Space Engineering</a>
         <nav class="site-navigation" id="site-navigation" aria-label="Primary navigation">
             <div class="site-navigation__links">
                 <a class="site-nav-link" id="projectsMenuButton" href="../../pages/projects.html">Projects</a>
@@ -47,65 +50,62 @@
                 <a class="site-nav-link" id="blogMenuButton" href="../../pages/blog.html">Blog</a>
                 <a class="site-nav-link" id="aboutMenuButton" href="../../pages/about.html">About</a>
             </div>
-            <div class="site-navigation__actions">
-                <a class="site-social-link linkPopUp" href="https://www.linkedin.com/in/pablo-arbelo-cabrera-051a951a2" aria-label="LinkedIn profile" title="LinkedIn profile"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-                <a class="site-social-link linkPopUp" href="https://github.com/sp-droid" aria-label="GitHub profile" title="GitHub profile"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-                <a class="site-contact-link linkPopUp" href="https://docs.google.com/forms/d/1pK5hPSywf1resOSLIUOESFpqQn6cnRa2YjkRF7d77D8" title="For work or other topics">Contact <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
-            </div>
         </nav>
+        <div class="reader-status">
+            <span class="reader-time"><i class="fa-regular fa-clock" aria-hidden="true"></i><span id="reader-time">4 min left</span></span>
+            <span class="reader-language"><span class="reader-language__label"><i class="fa-solid fa-globe" aria-hidden="true"></i><span class="reader-language__name">English</span><span class="reader-language__code">EN</span></span></span>
+        </div>
+        <button class="site-menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Menu">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 </div>
-    <main class="blog-post-main">
-        <div class="blog-post-grid">
-            <header class="blog-post-heading" id="post-top">
-                <a class="blog-post-back" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Blog</a>
-                <p class="blog-post-eyebrow">Projects</p>
-                <h1>Projects during the MSc. in Space Engineering</h1>
-                <div class="blog-post-meta">
-                    <time datetime="2025-03-05">March 5th, 2025</time>
-                    <span class="blog-post-meta__separator" aria-hidden="true"></span>
-                    <span>4 min read</span>
-                </div>
-            </header>
-<aside class="blog-post-sidebar"><nav class="blog-post-toc" aria-label="On this page"><p class="blog-post-toc__title">On this page</p><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Assignments with animations</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Orbital Mechanics [OM]</a></li><li><a href="#post-section-3">Spacecraft Attitude Dynamics [SAD]</a></li><li><a href="#post-section-4">Launch Systems [LS]</a></li></ul></li><li><a href="#post-section-5">Other assignments</a><ul class="blog-post-toc__list"><li><a href="#post-section-6">Space Systems Engineering and Operations [SSEO]</a></li><li><a href="#post-section-7">Space Propulsion [SP]</a></li><li><a href="#post-section-8">Payload Design [PD]</a></li></ul></li></ul></nav></aside>
-            <article class="blog-post-article" aria-label="Projects during the MSc. in Space Engineering">
-<details class="blog-post-toc-mobile"><summary>On this page <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary><nav aria-label="On this page"><ul class="blog-post-toc__list"><li><a href="#post-top">Top</a></li><li><a href="#post-section-1">Assignments with animations</a><ul class="blog-post-toc__list"><li><a href="#post-section-2">Orbital Mechanics [OM]</a></li><li><a href="#post-section-3">Spacecraft Attitude Dynamics [SAD]</a></li><li><a href="#post-section-4">Launch Systems [LS]</a></li></ul></li><li><a href="#post-section-5">Other assignments</a><ul class="blog-post-toc__list"><li><a href="#post-section-6">Space Systems Engineering and Operations [SSEO]</a></li><li><a href="#post-section-7">Space Propulsion [SP]</a></li><li><a href="#post-section-8">Payload Design [PD]</a></li></ul></li></ul></nav></details>
-                <div class="markdown-body" id="HTMLpost"><p>Here I show the flashy bits of some of the assignments I did during the masters, acknowledging that most of the actual work doesn't make it into a nice graph or animation.</p>
-<h1 id="post-section-1" tabindex="-1">Assignments with animations</h1>
-<h2 id="post-section-2" tabindex="-1">Orbital Mechanics [OM]</h2>
-<p>Earth <strong>Molniya orbit design</strong> given some basic orbit parameters, with the objective of comparing to a real life object found through publicly available data and <strong>modelling</strong> the most important <strong>perturbations</strong>, in <strong>MATLAB</strong>. This was one of the most interesting projects I did, and motivated me to read a chapter of a book about perturbations, and implementing the <strong>EGM96</strong> model, relativistic effects, etc.</p>
+    <div class="reader-layout">
+        <aside class="reader-drawer" id="reader-drawer">
+            <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+            <nav aria-label="Sections"><ol class="reader-menu"><li class="reader-menu__item is-current"><a class="reader-menu__link" href="#introduction">Introduction</a></li><li class="reader-menu__item"><span class="reader-menu__group">Assignments with animations</span><a class="reader-menu__link" href="#orbital-mechanics-om">Orbital Mechanics [OM]</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#spacecraft-attitude-dynamics-sad">Spacecraft Attitude Dynamics [SAD]</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#launch-systems-ls">Launch Systems [LS]</a></li><li class="reader-menu__item is-after-group"><a class="reader-menu__link" href="#other-assignments">Other assignments</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#space-systems-engineering-and-operations-sseo">Space Systems Engineering and Operations [SSEO]</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#space-propulsion-sp">Space Propulsion [SP]</a></li><li class="reader-menu__item"><a class="reader-menu__link" href="#payload-design-pd">Payload Design [PD]</a></li></ol></nav>
+        </aside>
+        <main class="reader-main">
+            <div class="reader-mobilebar">
+                <a class="reader-home" href="../blog.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All posts</a>
+                <button class="reader-button" id="reader-drawer-toggle" type="button" aria-controls="reader-drawer" aria-expanded="false"><i class="fa-solid fa-list" aria-hidden="true"></i> Sections</button>
+            </div>
+            <div class="reader-steps">
+<section class="reader-step" id="introduction" data-words="32" aria-label="Introduction"><div class="reader-step__card"><header class="reader-post-header"><p class="reader-eyebrow">Projects</p><h1>Projects during the MSc. in Space Engineering</h1><div class="reader-meta"><time datetime="2025-03-05">March 5th, 2025</time><span>4 min read</span></div></header><div class="markdown-body"><p>Here I show the flashy bits of some of the assignments I did during the masters, acknowledging that most of the actual work doesn't make it into a nice graph or animation.</p>
+</div></div></section>
+<section class="reader-step" id="orbital-mechanics-om" data-words="159" aria-label="Orbital Mechanics [OM]"><div class="reader-step__card"><p class="reader-eyebrow">Assignments with animations</p><h2 class="reader-step__title">2. Orbital Mechanics [OM]</h2><div class="markdown-body"><p>Earth <strong>Molniya orbit design</strong> given some basic orbit parameters, with the objective of comparing to a real life object found through publicly available data and <strong>modelling</strong> the most important <strong>perturbations</strong>, in <strong>MATLAB</strong>. This was one of the most interesting projects I did, and motivated me to read a chapter of a book about perturbations, and implementing the <strong>EGM96</strong> model, relativistic effects, etc.</p>
 <p>I went ahead and did these two animations using the same software. That was probably a mistake, it was hell on Earth to make, and motivated me to learn <strong>Blender</strong> for the same purpose later.</p>
-<iframe width="640" height="360" src="https://www.youtube.com/embed/nJ_P-hUO-3g" allowfullscreen></iframe>
-<iframe width="640" height="360" src="https://www.youtube.com/embed/ByNQOdoczXE" allowfullscreen></iframe>
+<iframe loading="lazy" width="640" height="360" src="https://www.youtube.com/embed/nJ_P-hUO-3g" allowfullscreen></iframe>
+<iframe loading="lazy" width="640" height="360" src="https://www.youtube.com/embed/ByNQOdoczXE" allowfullscreen></iframe>
 <p>Some figures:</p>
 <img src="../../content/blog/assets/uni-projects-OM1.png" alt="Undulation from perfect geoid according to EGM96, used in the perturbations model."  />
 <img src="../../content/blog/assets/uni-projects-OM2.png" alt="Long term perturbed orbit evolution." style="zoom: 80%;" />
 <img src="../../content/blog/assets/uni-projects-OM3.png" alt="Perturbation models (blue, orange) accuracy vs. real (black) historic data." style="zoom: 80%;" />
 <p>The project had a second part about an <strong>interplanetary transfer</strong>.</p>
-<h2 id="post-section-3" tabindex="-1">Spacecraft Attitude Dynamics [SAD]</h2>
-<p>Control and simulation of satellite attitude dynamics using <strong>MATLAB Simulink</strong>. Orbit trajectory computed using <strong>MATLAB</strong> and drawn with <strong>Blender</strong>.</p>
-<iframe width="640" height="360" src="https://www.youtube.com/embed/B0lHIo_tt7I" allowfullscreen></iframe>
-<h2 id="post-section-4" tabindex="-1">Launch Systems [LS]</h2>
-<p>Concept design of a 3-stage partially recoverable (parachute) <strong>missile system</strong> to deliver a non-military payload with a range of ~250km. Missile trajectory computed with <strong>MATLAB</strong> and drawn with <strong>Blender</strong>.</p>
-<iframe width="640" height="360" src="https://www.youtube.com/embed/rTtfvdIVifg" allowfullscreen></iframe>
-<h1 id="post-section-5" tabindex="-1">Other assignments</h1>
-<p>Some were omitted.</p>
-<h2 id="post-section-6" tabindex="-1">Space Systems Engineering and Operations [SSEO]</h2>
-<p>Preliminary design of the <strong>New Horizons</strong> mission to Pluto and the <strong>Juno</strong> mission to Jupiter through reverse engineering. The different major subsystems were designed with the depth one would expect from a systems engineering standpoint at a Pre-A stage, including: mission definition (goals, drivers, phases...), mission analysis (mainly trajectory), propulsion, telecommand &amp; telecommunications, attitude control, thermal control, electrical power, on-board data handling and configuration. Some figures from the Juno assignment:</p>
+</div></div></section>
+<section class="reader-step" id="spacecraft-attitude-dynamics-sad" data-words="24" aria-label="Spacecraft Attitude Dynamics [SAD]"><div class="reader-step__card"><p class="reader-eyebrow">Assignments with animations</p><h2 class="reader-step__title">3. Spacecraft Attitude Dynamics [SAD]</h2><div class="markdown-body"><p>Control and simulation of satellite attitude dynamics using <strong>MATLAB Simulink</strong>. Orbit trajectory computed using <strong>MATLAB</strong> and drawn with <strong>Blender</strong>.</p>
+<iframe loading="lazy" width="640" height="360" src="https://www.youtube.com/embed/B0lHIo_tt7I" allowfullscreen></iframe>
+</div></div></section>
+<section class="reader-step" id="launch-systems-ls" data-words="34" aria-label="Launch Systems [LS]"><div class="reader-step__card"><p class="reader-eyebrow">Assignments with animations</p><h2 class="reader-step__title">4. Launch Systems [LS]</h2><div class="markdown-body"><p>Concept design of a 3-stage partially recoverable (parachute) <strong>missile system</strong> to deliver a non-military payload with a range of ~250km. Missile trajectory computed with <strong>MATLAB</strong> and drawn with <strong>Blender</strong>.</p>
+<iframe loading="lazy" width="640" height="360" src="https://www.youtube.com/embed/rTtfvdIVifg" allowfullscreen></iframe>
+</div></div></section>
+<section class="reader-step" id="other-assignments" data-words="3" aria-label="Other assignments"><div class="reader-step__card"><h2 class="reader-step__title">5. Other assignments</h2><div class="markdown-body"><p>Some were omitted.</p>
+</div></div></section>
+<section class="reader-step" id="space-systems-engineering-and-operations-sseo" data-words="108" aria-label="Space Systems Engineering and Operations [SSEO]"><div class="reader-step__card"><h2 class="reader-step__title">6. Space Systems Engineering and Operations [SSEO]</h2><div class="markdown-body"><p>Preliminary design of the <strong>New Horizons</strong> mission to Pluto and the <strong>Juno</strong> mission to Jupiter through reverse engineering. The different major subsystems were designed with the depth one would expect from a systems engineering standpoint at a Pre-A stage, including: mission definition (goals, drivers, phases...), mission analysis (mainly trajectory), propulsion, telecommand &amp; telecommunications, attitude control, thermal control, electrical power, on-board data handling and configuration. Some figures from the Juno assignment:</p>
 <img src="../../content/blog/assets/uni-projects-sseoTMTC1.png" alt="TMTC high gain antenna downlink losses." style="zoom: 33%;" />
 <img src="../../content/blog/assets/uni-projects-sseoAOCS1.png" alt="Voxelization of the model to calculate accurate inertia moments for AOCS." style="zoom: 50%;" />
 <img src="../../content/blog/assets/uni-projects-sseoTCS1.png" alt="TCS usage during the mission's span." style="zoom: 67%;" />
-<h2 id="post-section-7" tabindex="-1">Space Propulsion [SP]</h2>
-<p>One-week long workshop for the design of a <strong>pressure-fed liquid propellant rocket motor</strong>. The team and task was considerable, and the time available was very short, but it ended up being one of the most unique projects I've ever done. I used <strong>MATLAB</strong> for the parts I worked on: <strong>thermal analysis</strong>, <strong>basic injector design</strong> and <strong>cooling solutions</strong> (ablative, heat sink, regenerative, liquid film). The design was to be performed for two propellant pairs (one more eco-friendly than the other) and three thrust targets (nominal, half and double thrust). Here are some images for the nominal thrust with the (more) toxic propellant pair of <abbr title="Monomethyl hydrazine">MMH</abbr> and <abbr title="Nitrogen tetroxide">NTO</abbr>:</p>
+</div></div></section>
+<section class="reader-step" id="space-propulsion-sp" data-words="197" aria-label="Space Propulsion [SP]"><div class="reader-step__card"><h2 class="reader-step__title">7. Space Propulsion [SP]</h2><div class="markdown-body"><p>One-week long workshop for the design of a <strong>pressure-fed liquid propellant rocket motor</strong>. The team and task was considerable, and the time available was very short, but it ended up being one of the most unique projects I've ever done. I used <strong>MATLAB</strong> for the parts I worked on: <strong>thermal analysis</strong>, <strong>basic injector design</strong> and <strong>cooling solutions</strong> (ablative, heat sink, regenerative, liquid film). The design was to be performed for two propellant pairs (one more eco-friendly than the other) and three thrust targets (nominal, half and double thrust). Here are some images for the nominal thrust with the (more) toxic propellant pair of <abbr title="Monomethyl hydrazine">MMH</abbr> and <abbr title="Nitrogen tetroxide">NTO</abbr>:</p>
 <img src="../../content/blog/assets/uni-projects-SP1.png" alt="Cross-section of combustion chamber and nozzle parts." style="zoom: 67%;" />
 <img src="../../content/blog/assets/uni-projects-SP2.png" alt="Estimated cross-sectional heat flux." style="zoom: 67%;" />
 <img src="../../content/blog/assets/uni-projects-SP3.png" alt="Stress-derived minimum wall thickness." style="zoom: 67%;" />
 <p>A much smaller assignment consisted in the internal ballistic analysis of solid rocket motors. From Ballistic Test and Evaluation System (BATES) results at the lab (pressure traces), Vielle's law parameters were statistically derived to get the expected performance.</p>
 <img src="../../content/blog/assets/uni-projects-SPFlipped1.png" alt="Fitted model from experimental data." style="zoom: 33%;" />
 <img src="../../content/blog/assets/uni-projects-SPFlipped2.png" alt="70 bar pressure traces against fitted Vielle's model." style="zoom: 33%;" />
-<h2 id="post-section-8" tabindex="-1">Payload Design [PD]</h2>
-<p>Preliminary <strong>design of an instrument</strong> with the same goals as KaRIn in the SWOT mission. Using <strong>MATLAB</strong> as well, I worked in the <strong>environmental</strong> analysis (specifically <strong>tides</strong>, <strong>atmospheric attenuation</strong> and orbit <strong>perturbations</strong>) , <strong>orbit design</strong> (accounting for <strong>tidal aliasing</strong> and <strong>tidal separability</strong> requirements) and <strong><abbr title="Interferometric Synthetic Aperture Radar">InSAR</abbr></strong> setup: radar equation and interferometric baseline preliminary design. Very lengthy, well researched and interesting for me.</p>
+</div></div></section>
+<section class="reader-step" id="payload-design-pd" data-words="130" aria-label="Payload Design [PD]"><div class="reader-step__card"><h2 class="reader-step__title">8. Payload Design [PD]</h2><div class="markdown-body"><p>Preliminary <strong>design of an instrument</strong> with the same goals as KaRIn in the SWOT mission. Using <strong>MATLAB</strong> as well, I worked in the <strong>environmental</strong> analysis (specifically <strong>tides</strong>, <strong>atmospheric attenuation</strong> and orbit <strong>perturbations</strong>) , <strong>orbit design</strong> (accounting for <strong>tidal aliasing</strong> and <strong>tidal separability</strong> requirements) and <strong><abbr title="Interferometric Synthetic Aperture Radar">InSAR</abbr></strong> setup: radar equation and interferometric baseline preliminary design. Very lengthy, well researched and interesting for me.</p>
 <img src="../../content/blog/assets/uni-projects-PD1.png" alt="Estimated perturbations for preliminary orbit." style="zoom: 50%;" />
 <img src="../../content/blog/assets/uni-projects-PD2.png" alt="ITUR-676 1-way zenith signal attenuation." style="zoom: 33%;" />
 <img src="../../content/blog/assets/uni-projects-PD3.png" alt="Slice of the candidate orbit pool."  />
@@ -114,19 +114,17 @@
 <p><img src="../../content/blog/assets/uni-projects-PD6.png" alt="Selection is narrowed down using tidal separability criteria."></p>
 <p><img src="../../content/blog/assets/uni-projects-PD7.png" alt="Final two clusters and their subcycle characteristics."></p>
 <p><img src="../../content/blog/assets/uni-projects-PD8.png" alt="Earth coverage and ground track."></p>
-</div>
-                <footer class="blog-post-footer">
-                    <span class="blog-post-footer__tag">Projects</span>
-                    <a href="../blog.html">All posts <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-                </footer>
-            </article>
-        </div>
-    </main>
+</div></div></section>
+            </div>
+            <div class="reader-controls"><button class="reader-button" id="reader-back" type="button" disabled><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</button><span class="reader-position" id="reader-position">1 / 8</span><span><button class="reader-button reader-button--next" id="reader-next" type="button">Next <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button><a class="reader-button" id="reader-finish" href="../blog.html" hidden>All posts</a></span></div>
+        </main>
+    </div>
+    <button class="reader-scrim" id="reader-scrim" type="button" tabindex="-1" aria-hidden="true"></button>
 </div>
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     let figureNumber = 0;
-    document.querySelectorAll("#HTMLpost img").forEach(img => {
+    document.querySelectorAll(".markdown-body img").forEach(img => {
         if (img.alt === "INLINE" || !img.alt.trim()) return;
         figureNumber += 1;
         // Wrap image and caption so the caption is centred under the image, not the column.
@@ -140,5 +138,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 });
 </script>
+<script src="../../assets/js/reader.js?v=20261224" onerror="document.documentElement.classList.remove('reader-loading', 'reader-js')"></script>
 </body>
 </html>
