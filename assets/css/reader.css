@@ -178,7 +178,9 @@ summary.reader-language__label:hover { background: var(--header-hover-bg); }
     overflow: clip;
     padding: 36px 44px 44px;
 }
-.reader-loading .reader-step:not(:first-child) { display: none; }
+@media (min-width: 1000.02px) {
+    .reader-loading .reader-step:not(:first-child) { display: none; }
+}
 /* Bootstrap forces display: none on [hidden], which would break Ctrl+F inside hidden sections. */
 .reader-step[hidden="until-found"] { display: block !important; }
 .reader-step.is-from-right { animation: reader-from-right .24s ease-out; }
@@ -353,7 +355,14 @@ html:not(.reader-js) .reader-step { margin-bottom: 28px; }
     .reader-main { padding: 0 20px; }
     .reader-mobilebar { align-items: center; display: flex; justify-content: space-between; margin: 0 auto; max-width: var(--reader-card-width); min-height: 38px; padding-top: 16px; }
     .reader-mobilebar .reader-button { font-size: 14px; height: 40px; padding: 0 14px; }
-    .reader-steps { margin-top: 14px; min-height: calc(100vh - var(--reader-header) - 168px); }
+    /* Small screens scroll through every section, so there is no Back/Next, only a way out at the end. */
+    .reader-steps { margin-top: 14px; min-height: 0; }
+    .reader-step { scroll-margin-top: calc(var(--reader-header) + 14px); }
+    .reader-step + .reader-step { margin-top: 16px; }
+    .reader-controls { background: none; border: 0; display: flex; justify-content: center; padding: 0 0 28px; position: static; }
+    #reader-back, #reader-next, #reader-position { display: none; }
+    #reader-finish { display: inline-flex !important; }
+    .reader-step .recipe-recall { display: none; }
     .reader-drawer {
         background: var(--reader-page);
         border-right: 1px solid var(--reader-line);

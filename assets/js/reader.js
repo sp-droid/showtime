@@ -1,5 +1,6 @@
 // Section-by-section reader shared by blog posts and recipe pages.
-// Every section is in the HTML; this shows one at a time and keeps the URL, menu and time in sync.
+// Every section is in the HTML. Wide screens show one at a time; narrow ones scroll through all of them.
+// Either way this keeps the menu and the time in sync.
 (() => {
     const root = document.documentElement;
     const reader = document.querySelector(".reader");
@@ -21,16 +22,29 @@
     const totalWords = words.reduce((sum, count) => sum + count, 0);
     let current = -1;
 
+    function applyVisibility() {
+        steps.forEach((step, i) => {
+            step.classList.remove("is-from-right", "is-from-left");
+            if (narrow.matches || i === current) step.removeAttribute("hidden");
+            else step.setAttribute("hidden", hiddenValue);
+        });
+    }
+
+    // While scrolling, the current section is the last one that has reached the upper part of the screen.
+    function followScroll() {
+        if (!narrow.matches) return;
+        const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= root.scrollHeight - 4;
+        const line = window.innerHeight * 0.4;
+        const index = atEnd ? steps.length - 1 : steps.findLastIndex(step => step.getBoundingClientRect().top <= line);
+        show(Math.max(0, index));
+    }
+
     function show(index) {
         const previous = current;
         if (index === previous) return;
         current = index;
-        steps.forEach((step, i) => {
-            step.classList.remove("is-from-right", "is-from-left");
-            if (i === index) step.removeAttribute("hidden");
-            else step.setAttribute("hidden", hiddenValue);
-        });
-        if (previous >= 0) {
+        applyVisibility();
+        if (previous >= 0 && !narrow.matches) {
             steps[index].classList.add(index > previous ? "is-from-right" : "is-from-left");
             // A playing video would keep sounding from a hidden section.
             steps[previous].querySelectorAll('iframe[src*="youtube"]').forEach(frame => frame.replaceWith(frame.cloneNode()));
@@ -61,7 +75,7 @@
             time.textContent = reader.dataset.minLeft.replace("{n}", minutes);
         }
         // Embeds measured while hidden need a nudge to fit.
-        window.dispatchEvent(new Event("resize"));
+        if (!narrow.matches) window.dispatchEvent(new Event("resize"));
         steps[index].dispatchEvent(new CustomEvent("reader:show", { bubbles: true }));
     }
 
@@ -78,6 +92,7 @@
     function reveal({ index, target }, y = 0) {
         show(index);
         if (target) target.scrollIntoView();
+        else if (narrow.matches && index > 0) steps[index].scrollIntoView();
         else window.scrollTo(0, y);
     }
 
@@ -130,7 +145,22 @@
     next?.addEventListener("click", () => goTo(current + 1));
     drawerToggle?.addEventListener("click", () => setDrawer(!reader.classList.contains("is-drawer-open")));
     document.getElementById("reader-scrim")?.addEventListener("click", () => setDrawer(false, true));
-    narrow.addEventListener("change", () => setDrawer(false));
+    narrow.addEventListener("change", () => {
+        const index = current;
+        setDrawer(false);
+        setScrollRestoration();
+        applyVisibility();
+        reveal({ index, target: null });
+    });
+    let scrollQueued = false;
+    window.addEventListener("scroll", () => {
+        if (scrollQueued) return;
+        scrollQueued = true;
+        requestAnimationFrame(() => {
+            scrollQueued = false;
+            followScroll();
+        });
+    }, { passive: true });
 
     const languageMenu = document.querySelector("details.reader-language");
     document.addEventListener("click", event => {
@@ -143,7 +173,7 @@
             if (languageMenu) languageMenu.open = false;
             return;
         }
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        if (narrow.matches || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
         if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         // Leave the arrows to fields and to anything that scrolls sideways.
         if (event.target.closest?.("input, textarea, select, [contenteditable], video, audio, pre, table, .katex-display")) return;
@@ -193,8 +223,17 @@
         }, 1800);
     });
 
-    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    // A scrolling page can leave its position to the browser; swapped sections can't.
+    function setScrollRestoration() {
+        history.scrollRestoration = narrow.matches ? "auto" : "manual";
+    }
+    setScrollRestoration();
     const start = locate(location.hash) || { index: 0, target: null };
     root.classList.remove("reader-loading");
-    reveal(start, history.state?.y || 0);
+    if (!narrow.matches) reveal(start, history.state?.y || 0);
+    else {
+        applyVisibility();
+        if (!history.state?.y && (start.index > 0 || start.target)) reveal(start);
+        else followScroll();
+    }
 })();
